@@ -40,6 +40,7 @@ def lastmod(url, default):
     return m.group(1) if m else default
 base = "https://1mintraveler.github.io/"
 urls = [(base, today)] + [(f"{base}japan/{e['slug']}.html", lastmod(f"{base}japan/{e['slug']}.html", today)) for e in sorted(live, key=lambda e: e["release_at"])]
+urls.append((f"{base}privacy.html", lastmod(f"{base}privacy.html", today)))
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n"
 open("sitemap.xml", "w").write(sm)
 print("live:", [e["slug"] for e in live])
