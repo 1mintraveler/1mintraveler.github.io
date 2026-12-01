@@ -1,12 +1,119 @@
 [
- {"slug":"kagawa","name":"가가와","rank":"1위","release_at":"2026-12-04T10:00:00Z","feature":"가가와 2박 3일","sub":"정원·바다·우동까지 한 번에 · 코스·맛집·숙소"},
- {"slug":"nagasaki","name":"나가사키","rank":"2위","release_at":"2026-12-03T10:00:00Z","feature":"나가사키 하루 코스","sub":"걷기만 해도 특별해지는 도시 · 코스·맛집·숙소"},
- {"slug":"gifu","name":"기후","rank":"3위","release_at":"2026-12-02T13:00:00Z","feature":"시라카와고·다카야마 1박 2일","sub":"에도시대가 아직 숨 쉬는 곳 · 코스·맛집·숙소"},
- {"slug":"ishikawa","name":"이시카와","rank":"4위","release_at":"2026-12-01T10:00:00Z","feature":"가나자와 하루 코스","sub":"전통과 현대가 나란히 걷는 도시 · 코스·맛집·숙소"},
- {"slug":"okinawa","name":"오키나와","rank":"5위","release_at":"2026-11-30T03:00:00Z","feature":"오키나와 북부 드라이브","sub":"드라이브만으로도 감탄이 나오는 바다 · 코스·맛집·숙소"},
- {"slug":"mie","name":"미에","rank":"공동 6위","release_at":"2026-11-28T13:00:00Z","feature":"미에 이세 1박 2일","sub":"일본 전통의 마음을 만나는 곳 · 코스·맛집·숙소"},
- {"slug":"nagano","name":"나가노","rank":"공동 6위","release_at":"2026-11-27T10:00:00Z","feature":"나가노 1박 2일","sub":"일본 알프스를 가장 가까이에서 · 코스·맛집·숙소"},
- {"slug":"miyagi","name":"미야기","rank":"공동 8위","release_at":"2026-11-26T00:00:00Z","feature":"미야기","sub":"코스·맛집·숙소"},
- {"slug":"kochi","name":"고치","rank":"공동 8위","release_at":"2026-11-27T03:00:00Z","feature":"고치","sub":"코스·맛집·숙소"},
- {"slug":"shimane","name":"시마네","rank":"10위","release_at":"2026-11-25T00:00:00Z","feature":"시마네","sub":"코스·맛집·숙소"}
+ {
+  "slug": "sapporo",
+  "name": "삿포로",
+  "rank": "1편",
+  "series": "winter",
+  "release_at": "2026-12-01T03:50:00Z",
+  "feature": "겨울 삿포로 1박 2일",
+  "sub": "눈 덮인 도시와 화이트 일루미네이션 · 코스·맛집·숙소"
+ },
+ {
+  "slug": "winter-2",
+  "name": "",
+  "rank": "2편",
+  "series": "winter",
+  "release_at": "2099-01-01T00:00:00Z",
+  "feature": "",
+  "sub": ""
+ },
+ {
+  "slug": "winter-3",
+  "name": "",
+  "rank": "3편",
+  "series": "winter",
+  "release_at": "2099-01-01T00:00:00Z",
+  "feature": "",
+  "sub": ""
+ },
+ {
+  "slug": "kagawa",
+  "name": "가가와",
+  "rank": "1위",
+  "release_at": "2026-12-04T10:00:00Z",
+  "feature": "가가와 2박 3일",
+  "sub": "정원·바다·우동까지 한 번에 · 코스·맛집·숙소",
+  "series": "top10"
+ },
+ {
+  "slug": "nagasaki",
+  "name": "나가사키",
+  "rank": "2위",
+  "release_at": "2026-12-03T10:00:00Z",
+  "feature": "나가사키 하루 코스",
+  "sub": "걷기만 해도 특별해지는 도시 · 코스·맛집·숙소",
+  "series": "top10"
+ },
+ {
+  "slug": "gifu",
+  "name": "기후",
+  "rank": "3위",
+  "release_at": "2026-12-02T13:00:00Z",
+  "feature": "시라카와고·다카야마 1박 2일",
+  "sub": "에도시대가 아직 숨 쉬는 곳 · 코스·맛집·숙소",
+  "series": "top10"
+ },
+ {
+  "slug": "ishikawa",
+  "name": "이시카와",
+  "rank": "4위",
+  "release_at": "2026-12-01T10:00:00Z",
+  "feature": "가나자와 하루 코스",
+  "sub": "전통과 현대가 나란히 걷는 도시 · 코스·맛집·숙소",
+  "series": "top10"
+ },
+ {
+  "slug": "okinawa",
+  "name": "오키나와",
+  "rank": "5위",
+  "release_at": "2026-11-30T03:00:00Z",
+  "feature": "오키나와 북부 드라이브",
+  "sub": "드라이브만으로도 감탄이 나오는 바다 · 코스·맛집·숙소",
+  "series": "top10"
+ },
+ {
+  "slug": "mie",
+  "name": "미에",
+  "rank": "공동 6위",
+  "release_at": "2026-11-28T13:00:00Z",
+  "feature": "미에 이세 1박 2일",
+  "sub": "일본 전통의 마음을 만나는 곳 · 코스·맛집·숙소",
+  "series": "top10"
+ },
+ {
+  "slug": "nagano",
+  "name": "나가노",
+  "rank": "공동 6위",
+  "release_at": "2026-11-27T10:00:00Z",
+  "feature": "나가노 1박 2일",
+  "sub": "일본 알프스를 가장 가까이에서 · 코스·맛집·숙소",
+  "series": "top10"
+ },
+ {
+  "slug": "miyagi",
+  "name": "미야기",
+  "rank": "공동 8위",
+  "release_at": "2026-11-26T00:00:00Z",
+  "feature": "미야기",
+  "sub": "코스·맛집·숙소",
+  "series": "top10"
+ },
+ {
+  "slug": "kochi",
+  "name": "고치",
+  "rank": "공동 8위",
+  "release_at": "2026-11-27T03:00:00Z",
+  "feature": "고치",
+  "sub": "코스·맛집·숙소",
+  "series": "top10"
+ },
+ {
+  "slug": "shimane",
+  "name": "시마네",
+  "rank": "10위",
+  "release_at": "2026-11-25T00:00:00Z",
+  "feature": "시마네",
+  "sub": "코스·맛집·숙소",
+  "series": "top10"
+ }
 ]

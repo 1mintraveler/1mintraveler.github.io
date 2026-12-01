@@ -20,17 +20,21 @@ feature = f'''<a class="feature" href="japan/{newest['slug']}.html">
       <img src="assets/img/covers/{newest['slug']}.jpg" alt="{newest['name']}">
       <div><span class="new">NEW</span><b>{newest['feature']}</b><p>{newest['sub']}</p><span class="cta">자세히 보기 →</span></div>
     </a>'''
-cards = []
-for e in eps:
+def build(series):
+  cards = []
+  for e in [x for x in eps if x.get("series","top10")==series]:
     if e in live:
-        cards.append(f'    <a class="card live" href="japan/{e["slug"]}.html"><img src="assets/img/covers/{e["slug"]}.jpg" alt="{e["name"]}"><span class="rank">{e["rank"]}</span><span class="go">지금 보기 →</span></a>')
+      cards.append(f'    <a class="card live" href="japan/{e["slug"]}.html"><img src="assets/img/covers/{e["slug"]}.jpg" alt="{e["name"]}"><span class="rank">{e["rank"]}</span><span class="go">지금 보기 →</span></a>')
     else:
-        cards.append(f'    <div class="card empty locked"><div>{e["rank"]}<small>곧 공개</small></div></div>')
-grid = "\n".join(cards)
+      cards.append(f'    <div class="card empty locked"><div>{e["rank"]}<small>곧 공개</small></div></div>')
+  return "\n".join(cards)
+grid = build("top10")
+winter = build("winter")
 
 idx = open("index.html").read()
 idx = re.sub(r"<!--FEATURE-->.*?<!--/FEATURE-->", "<!--FEATURE-->\n    " + feature + "\n    <!--/FEATURE-->", idx, flags=re.S)
 idx = re.sub(r"<!--GRID-->.*?<!--/GRID-->", "<!--GRID-->\n" + grid + "\n    <!--/GRID-->", idx, flags=re.S)
+idx = re.sub(r"<!--WINTER-->.*?<!--/WINTER-->", "<!--WINTER-->\n" + winter + "\n    <!--/WINTER-->", idx, flags=re.S)
 open("index.html", "w").write(idx)
 
 today = now.astimezone(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
