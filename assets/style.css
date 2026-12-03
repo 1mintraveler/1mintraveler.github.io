@@ -62,3 +62,5 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:28px 0 50px;colo
 .feature .cta{display:inline-block;margin-top:8px;color:var(--orange);font-weight:900;font-size:15px}
 .btn.agoda{background:#e8452c}
 .btn.agoda:hover{filter:brightness(1.08)}
+.btn.klook{background:#ff5b00}
+.btn.klook:hover{filter:brightness(1.08)}
