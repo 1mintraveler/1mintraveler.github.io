@@ -115,5 +115,15 @@
     "feature": "시마네",
     "sub": "코스·맛집·숙소",
     "series": "top10"
+  },
+  {
+    "slug": "dreampark",
+    "name": "꿈의 테마파크",
+    "rank": "1편",
+    "series": "special",
+    "dir": "special",
+    "release_at": "2026-12-09T09:30:00Z",
+    "feature": "꿈의 테마파크 · 디즈니 & 유니버설",
+    "sub": "이용권과 근처 호텔까지 한 번에"
   }
 ]
