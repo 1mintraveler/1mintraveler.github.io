@@ -64,3 +64,9 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:28px 0 50px;colo
 .btn.agoda:hover{filter:brightness(1.08)}
 .btn.klook{background:#ff5b00}
 .btn.klook:hover{filter:brightness(1.08)}
+/* 상단 시리즈 바로가기 */
+.snav{border-top:1px solid var(--line)}
+header.top .snav .wrap{justify-content:flex-start;height:auto;display:flex;gap:8px;overflow-x:auto;padding-top:8px;padding-bottom:9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snav .wrap::-webkit-scrollbar{display:none}
+.snav a{flex:0 0 auto;font-size:14px;font-weight:800;padding:7px 14px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy);background:#fff}
+.snav a.on,.snav a:hover{background:var(--navy);color:#fff}

@@ -11,13 +11,13 @@ now = dt.datetime.now(dt.timezone.utc)
 e_ = html.escape
 
 SERIES = {
-  "natgeo": dict(title="🌍 내셔널지오그래픽이 뽑은 2027 가볼 곳", lead="내셔널지오그래픽 Best of the World 2027에 오른 25곳을 1분 영상과 코스로 정리해요.",
+  "natgeo": dict(nav="세계 2027", title="🌍 내셔널지오그래픽이 뽑은 2027 가볼 곳", lead="내셔널지오그래픽 Best of the World 2027에 오른 25곳을 1분 영상과 코스로 정리해요.",
                  pill="세계편", h1="내셔널지오그래픽이 뽑은<br>2027 꼭 가볼 곳 25", hero_lead="세계 여행 전문가들이 고른 2027년의 여행지 25곳. 릴스로 1분 만에 먼저 보고, 여기서 코스와 숙소·입장권까지 확인하세요."),
-  "special": dict(title="🎠 1분여행 특별편", lead="AI로 그린 꿈의 장소와, 실제로 갈 수 있는 곳을 이어드려요.",
+  "special": dict(nav="특별편", title="🎠 1분여행 특별편", lead="AI로 그린 꿈의 장소와, 실제로 갈 수 있는 곳을 이어드려요.",
                   pill="특별편", h1="어릴 적 꿈꾸던 그곳,<br>실제로 가볼까요?", hero_lead="AI로 그린 상상 속 테마파크에서 시작해, 실제로 갈 수 있는 디즈니·유니버설까지. 이용권과 근처 호텔을 한 번에 정리했어요."),
-  "winter": dict(title="❄️ 겨울 일본 여행", lead="눈 내린 일본을 1분 만에. 겨울에만 볼 수 있는 풍경과 코스를 모았어요.",
+  "winter": dict(nav="겨울 일본", title="❄️ 겨울 일본 여행", lead="눈 내린 일본을 1분 만에. 겨울에만 볼 수 있는 풍경과 코스를 모았어요.",
                  pill="겨울편", h1="겨울에만 볼 수 있는<br>일본", hero_lead="눈 내린 일본을 1분 만에. 겨울에만 볼 수 있는 풍경과 코스를 모았어요."),
-  "top10": dict(title="🇯🇵 일본인이 가장 만족한 여행지 TOP 10", lead="2026 자란 조사 종합 만족도 순위를 바탕으로 각 지역의 코스와 맛집·숙소를 정리했어요.",
+  "top10": dict(nav="일본 TOP 10", title="🇯🇵 일본인이 가장 만족한 여행지 TOP 10", lead="2026 자란 조사 종합 만족도 순위를 바탕으로 각 지역의 코스와 맛집·숙소를 정리했어요.",
                 pill="일본편", h1="일본인이 가장 만족한<br>여행지 TOP 10", hero_lead="2026 자란 조사 종합 만족도 순위를 바탕으로, 각 지역의 하루 코스와 맛집·숙소를 정리했어요. 릴스로 1분 만에 먼저 보고, 여기서 자세히 확인하세요."),
 }
 
@@ -34,9 +34,9 @@ live = [e for e in eps if os.path.exists(f"{d(e)}/{e['slug']}.html")]
 newest = max(live, key=lambda e: e["release_at"])
 series_of = lambda e: e.get("series", "top10")
 
-def card(e):
+def card(e, pre=""):
     if e in live:
-        return f'    <a class="card live" href="{d(e)}/{e["slug"]}.html"><img src="assets/img/covers/{e["slug"]}.jpg" alt="{e_(e["name"])}"><span class="rank">{e_(e["rank"])}</span><span class="go">지금 보기 →</span></a>'
+        return f'    <a class="card live" href="{pre}{d(e)}/{e["slug"]}.html"><img src="{pre}assets/img/covers/{e["slug"]}.jpg" alt="{e_(e["name"])}"><span class="rank">{e_(e["rank"])}</span><span class="go">지금 보기 →</span></a>'
     return f'    <div class="card empty locked"><div>{e_(e["rank"])}<small>곧 공개</small></div></div>'
 
 # 시리즈 순서: 가장 최근 공개 편 기준 내림차순. 공개된 편이 없는 시리즈는 숨김.
@@ -67,6 +67,65 @@ idx = re.sub(r"<!--HERO-->.*?<!--/HERO-->", "<!--HERO-->\n  " + hero + "\n  <!--
 idx = re.sub(r"<!--SECTIONS-->.*?<!--/SECTIONS-->", "<!--SECTIONS-->\n" + "\n\n".join(secs) + "\n  <!--/SECTIONS-->", idx, flags=re.S)
 open("index.html", "w").write(idx)
 
+# ---------- 상단 바로가기 버튼 + 시리즈별 페이지 ----------
+# 버튼 순서 = 메인 화면 시리즈 순서(최근 공개 순). 공개된 편이 있는 시리즈만 버튼이 생겨요.
+def header(pre, active=None):
+    btns = "".join(f'<a class="{"on" if k == active else ""}" href="{pre}series/{k}.html">{e_(SERIES[k]["nav"])}</a>' for k in order)
+    return (f'<header class="top"><div class="wrap">\n  <a class="logo" href="{pre or "./"}"><span class="dot">1</span>1분여행</a>\n'
+            f'  <a class="ig" href="https://www.instagram.com/1min_traveler/" target="_blank" rel="noopener">@1min_traveler</a>\n</div>\n'
+            f'<nav class="snav"><div class="wrap">{btns}</div></nav></header>')
+def put_header(path, pre, active=None):
+    t = open(path).read()
+    t2 = re.sub(r'<header class="top">.*?</header>', lambda m: header(pre, active), t, count=1, flags=re.S)
+    if active:  # 상세 페이지의 '← 목록' 링크를 해당 시리즈 페이지로
+        t2 = re.sub(r'<a class="back" href="[^"]*">[^<]*</a>', f'<a class="back" href="{pre}series/{active}.html">← {e_(SERIES[active]["nav"])} 목록</a>', t2, count=1)
+    if t2 != t: open(path, "w").write(t2)
+
+os.makedirs("series", exist_ok=True)
+foot = open("index.html").read()
+foot = foot[foot.index("<footer>"):].replace('href="privacy.html"', 'href="../privacy.html"')
+for k in order:
+    cfg = SERIES[k]
+    items = [e for e in eps if series_of(e) == k and e["release_at"] < "2090"]
+    cover = max((e for e in items if e in live), key=lambda e: e["release_at"])
+    page = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e_(cfg["nav"])} 모아보기 | 1분여행</title>
+<meta name="description" content="{e_(cfg["lead"])}">
+<meta property="og:title" content="1분여행 · {e_(cfg["nav"])}">
+<meta property="og:description" content="{e_(cfg["lead"])}">
+<meta property="og:image" content="https://1mintraveler.github.io/assets/img/covers/{cover['slug']}.jpg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+{header("../", k)}
+
+<main class="wrap">
+  <section class="hero" style="padding-top:24px">
+    <span class="pill">{cfg["pill"]}</span>
+    <h1>{cfg["h1"]}</h1>
+    <p class="lead">{cfg["hero_lead"]}</p>
+  </section>
+  <h2>{cfg["title"]}</h2>
+  <p class="lead" style="margin:-6px 0 16px">공개된 편 {sum(e in live for e in items)}개 · 전체 {len(items)}편</p>
+  <div class="grid">
+{chr(10).join(card(e, "../") for e in items)}
+  </div>
+  <p style="margin:28px 0 8px"><a class="back" href="../">← 1분여행 홈으로</a></p>
+</main>
+
+{foot}"""
+    open(f"series/{k}.html", "w").write(page)
+
+put_header("index.html", "")
+for e in eps:
+    for path, pre in ((f"{d(e)}/{e['slug']}.html", "../"), (f"_upcoming/{d(e)}/{e['slug']}.html", "../")):
+        if os.path.exists(path): put_header(path, pre, series_of(e))
+if os.path.exists("privacy.html"): put_header("privacy.html", "")
+
 today = now.astimezone(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
 old = open("sitemap.xml").read() if os.path.exists("sitemap.xml") else ""
 def lastmod(url, default):
@@ -74,6 +133,7 @@ def lastmod(url, default):
     return m.group(1) if m else default
 base = "https://1mintraveler.github.io/"
 urls = [(base, today)] + [(f"{base}{d(e)}/{e['slug']}.html", lastmod(f"{base}{d(e)}/{e['slug']}.html", today)) for e in sorted(live, key=lambda e: e["release_at"])]
+urls += [(f"{base}series/{k}.html", lastmod(f"{base}series/{k}.html", today)) for k in order]
 urls.append((f"{base}privacy.html", lastmod(f"{base}privacy.html", today)))
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc><lastmod>{d_}</lastmod></url>\n" for u, d_ in urls) + "</urlset>\n"
 open("sitemap.xml", "w").write(sm)
