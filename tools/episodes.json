@@ -1,5 +1,15 @@
 [
   {
+    "slug": "busan-christmas",
+    "name": "부산",
+    "rank": "1편",
+    "series": "korea",
+    "dir": "korea",
+    "release_at": "2026-12-12T06:00:00Z",
+    "feature": "크리스마스 빌리지 부산 2026",
+    "sub": "12월 25일까지 · 기간·요금·가는 법·반나절 코스"
+  },
+  {
     "slug": "sapporo",
     "name": "삿포로",
     "rank": "1편",

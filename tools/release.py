@@ -11,14 +11,16 @@ now = dt.datetime.now(dt.timezone.utc)
 e_ = html.escape
 
 SERIES = {
+  "korea": dict(nav="국내 여행", title="🇰🇷 1분 국내 여행", lead="지금 가기 좋은 국내 여행지와 축제를 지도와 함께 정리해요.",
+                pill="한국편", h1="1분이면 떠나는<br>국내 여행", hero_lead="1년에 한 번 열리는 축제부터 주말에 다녀오기 좋은 곳까지. 릴스로 1분 만에 먼저 보고, 여기서 기간·요금·가는 법을 확인하세요.", map="kr"),
   "natgeo": dict(nav="세계 2027", title="🌍 내셔널지오그래픽이 뽑은 2027 가볼 곳", lead="내셔널지오그래픽 Best of the World 2027에 오른 25곳을 1분 영상과 코스로 정리해요.",
                  pill="세계편", h1="내셔널지오그래픽이 뽑은<br>2027 꼭 가볼 곳 25", hero_lead="세계 여행 전문가들이 고른 2027년의 여행지 25곳. 릴스로 1분 만에 먼저 보고, 여기서 코스와 숙소·입장권까지 확인하세요."),
   "special": dict(nav="특별편", title="🎠 1분여행 특별편", lead="AI로 그린 꿈의 장소와, 실제로 갈 수 있는 곳을 이어드려요.",
                   pill="특별편", h1="어릴 적 꿈꾸던 그곳,<br>실제로 가볼까요?", hero_lead="AI로 그린 상상 속 테마파크에서 시작해, 실제로 갈 수 있는 디즈니·유니버설까지. 이용권과 근처 호텔을 한 번에 정리했어요."),
   "winter": dict(nav="겨울 일본", title="❄️ 겨울 일본 여행", lead="눈 내린 일본을 1분 만에. 겨울에만 볼 수 있는 풍경과 코스를 모았어요.",
-                 pill="겨울편", h1="겨울에만 볼 수 있는<br>일본", hero_lead="눈 내린 일본을 1분 만에. 겨울에만 볼 수 있는 풍경과 코스를 모았어요."),
+                 pill="겨울편", h1="겨울에만 볼 수 있는<br>일본", hero_lead="눈 내린 일본을 1분 만에. 겨울에만 볼 수 있는 풍경과 코스를 모았어요.", map="jp"),
   "top10": dict(nav="일본 TOP 10", title="🇯🇵 일본인이 가장 만족한 여행지 TOP 10", lead="2026 자란 조사 종합 만족도 순위를 바탕으로 각 지역의 코스와 맛집·숙소를 정리했어요.",
-                pill="일본편", h1="일본인이 가장 만족한<br>여행지 TOP 10", hero_lead="2026 자란 조사 종합 만족도 순위를 바탕으로, 각 지역의 하루 코스와 맛집·숙소를 정리했어요. 릴스로 1분 만에 먼저 보고, 여기서 자세히 확인하세요."),
+                pill="일본편", h1="일본인이 가장 만족한<br>여행지 TOP 10", hero_lead="2026 자란 조사 종합 만족도 순위를 바탕으로, 각 지역의 하루 코스와 맛집·숙소를 정리했어요. 릴스로 1분 만에 먼저 보고, 여기서 자세히 확인하세요.", map="jp"),
 }
 
 def d(e): return e.get("dir", "japan")
@@ -82,17 +84,17 @@ def put_header(path, pre, active=None):
     if t2 != t: open(path, "w").write(t2)
 
 os.makedirs("series", exist_ok=True)
-JM = json.load(open("tools/jpmap.json"))
-def jpmap(items):
-    """일본 지도 + 지역 사진 핀. 지도 좌표가 있는 공개 편만 표시."""
+MAPS = {"jp": json.load(open("tools/jpmap.json")), "kr": json.load(open("tools/krmap.json"))}
+def jpmap(items, JM):
+    """지도 + 지역 사진 핀. 지도 좌표(PIN)가 있는 공개 편만 표시. 일본(jp)·한국(kr) 공용."""
     W, H = JM["W"], JM["H"]
     pts = [e for e in items if e in live and e["slug"] in JM["PIN"]]
     if not pts: return ""
-    ix, iy = JM["ins"]
-    svg = [f'<svg viewBox="0 0 {W} {H}" aria-hidden="true">',
-           f'<path class="land" d="{JM["main"]}"/>',
-           (f'<g transform="translate({ix},{iy})"><rect class="inset" width="{JM["insW"]}" height="{JM["insH"]:.0f}" rx="14"/><path class="land" d="{JM["inset"]}"/>'
-           f'<text x="12" y="{JM["insH"]-12:.0f}" class="ilab">오키나와</text></g>') if any(e["slug"] == "okinawa" for e in pts) else ""]
+    svg = [f'<svg viewBox="0 0 {W} {H}" aria-hidden="true">', f'<path class="land" d="{JM["main"]}"/>']
+    if "inset" in JM and any(e["slug"] == "okinawa" for e in pts):
+        ix, iy = JM["ins"]
+        svg.append(f'<g transform="translate({ix},{iy})"><rect class="inset" width="{JM["insW"]}" height="{JM["insH"]:.0f}" rx="14"/><path class="land" d="{JM["inset"]}"/>'
+                   f'<text x="12" y="{JM["insH"]-12:.0f}" class="ilab">오키나와</text></g>')
     pins = []
     for e in pts:
         (x, y), (px, py) = JM["P"][e["slug"]], JM["PIN"][e["slug"]]
@@ -129,7 +131,7 @@ for k in order:
     <h1>{cfg["h1"]}</h1>
     <p class="lead">{cfg["hero_lead"]}</p>
   </section>
-{jpmap(items) if k in ("top10", "winter") else ""}  <h2>{cfg["title"]}</h2>
+{jpmap(items, MAPS[cfg["map"]]) if cfg.get("map") else ""}  <h2>{cfg["title"]}</h2>
   <p class="lead" style="margin:-6px 0 16px">공개된 편 {sum(e in live for e in items)}개 · 전체 {len(items)}편</p>
   <div class="grid">
 {chr(10).join(card(e, "../") for e in items)}
