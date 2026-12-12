@@ -70,3 +70,16 @@ header.top .snav .wrap{justify-content:flex-start;height:auto;display:flex;gap:8
 .snav .wrap::-webkit-scrollbar{display:none}
 .snav a{flex:0 0 auto;font-size:14px;font-weight:800;padding:7px 14px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy);background:#fff}
 .snav a.on,.snav a:hover{background:var(--navy);color:#fff}
+/* 시리즈 페이지 일본 지도 */
+.jpmap{position:relative;max-width:640px;margin:4px auto 26px;background:#e4eef3;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(27,36,51,.06)}
+.jpmap svg{display:block;width:100%;height:auto}
+.jpmap .land{fill:#fffdf8;stroke:#b9c6cf;stroke-width:2;stroke-linejoin:round}
+.jpmap .inset{fill:#e4eef3;stroke:#9fb0bb;stroke-width:2;stroke-dasharray:8 6}
+.jpmap .ilab{font-size:26px;font-weight:700;fill:#6b7a86}
+.jpmap line{stroke:#e5483b;stroke-width:3;stroke-dasharray:6 5}
+.jpmap circle{fill:#e5483b;stroke:#fff;stroke-width:3}
+.jpmap .pin{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,calc(var(--s)/-2));--s:clamp(38px,10vw,58px);text-decoration:none}
+.jpmap .pin img{width:var(--s);height:var(--s);border-radius:50%;object-fit:cover;object-position:center 88%;border:3px solid #e5483b;background:#fff;box-shadow:0 3px 10px rgba(27,36,51,.25)}
+.jpmap .pin b{position:absolute;top:-6px;right:-10px;background:var(--orange);color:#fff;font-size:10px;font-weight:900;padding:1px 6px;border-radius:999px;white-space:nowrap}
+.jpmap .pin span{margin-top:3px;font-size:clamp(10px,2.8vw,13px);font-weight:900;color:var(--navy);background:rgba(255,255,255,.92);padding:1px 7px;border-radius:999px;white-space:nowrap}
+.jpmap .pin:hover img{transform:scale(1.08);transition:.2s}

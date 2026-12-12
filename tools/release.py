@@ -82,6 +82,26 @@ def put_header(path, pre, active=None):
     if t2 != t: open(path, "w").write(t2)
 
 os.makedirs("series", exist_ok=True)
+JM = json.load(open("tools/jpmap.json"))
+def jpmap(items):
+    """일본 지도 + 지역 사진 핀. 지도 좌표가 있는 공개 편만 표시."""
+    W, H = JM["W"], JM["H"]
+    pts = [e for e in items if e in live and e["slug"] in JM["PIN"]]
+    if not pts: return ""
+    ix, iy = JM["ins"]
+    svg = [f'<svg viewBox="0 0 {W} {H}" aria-hidden="true">',
+           f'<path class="land" d="{JM["main"]}"/>',
+           (f'<g transform="translate({ix},{iy})"><rect class="inset" width="{JM["insW"]}" height="{JM["insH"]:.0f}" rx="14"/><path class="land" d="{JM["inset"]}"/>'
+           f'<text x="12" y="{JM["insH"]-12:.0f}" class="ilab">오키나와</text></g>') if any(e["slug"] == "okinawa" for e in pts) else ""]
+    pins = []
+    for e in pts:
+        (x, y), (px, py) = JM["P"][e["slug"]], JM["PIN"][e["slug"]]
+        svg.append(f'<line x1="{x}" y1="{y}" x2="{px}" y2="{py}"/><circle cx="{x}" cy="{y}" r="9"/>')
+        pins.append(f'<a class="pin" style="left:{px/W*100:.2f}%;top:{py/H*100:.2f}%" href="../{d(e)}/{e["slug"]}.html">'
+                    f'<img src="../assets/img/covers/{e["slug"]}.jpg" alt=""><b>{e_(e["rank"])}</b><span>{e_(e["name"])}</span></a>')
+    svg.append("</svg>")
+    return '  <div class="jpmap">' + "".join(svg) + "".join(pins) + '</div>\n'
+
 foot = open("index.html").read()
 foot = foot[foot.index("<footer>"):].replace('href="privacy.html"', 'href="../privacy.html"')
 for k in order:
@@ -109,7 +129,7 @@ for k in order:
     <h1>{cfg["h1"]}</h1>
     <p class="lead">{cfg["hero_lead"]}</p>
   </section>
-  <h2>{cfg["title"]}</h2>
+{jpmap(items) if k in ("top10", "winter") else ""}  <h2>{cfg["title"]}</h2>
   <p class="lead" style="margin:-6px 0 16px">공개된 편 {sum(e in live for e in items)}개 · 전체 {len(items)}편</p>
   <div class="grid">
 {chr(10).join(card(e, "../") for e in items)}
