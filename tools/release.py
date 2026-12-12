@@ -148,7 +148,7 @@ if os.path.exists("privacy.html"): put_header("privacy.html", "")
 
 # ---------- 지역 페이지 동선 지도 (tools/routes.json) ----------
 ROUTES = json.load(open("tools/routes.json")) if os.path.exists("tools/routes.json") else {}
-LEG = {"walk": ("#ef7229", "걷기"), "tram": ("#1b2a44", "노면전차 · 대중교통"), "rope": ("#e5483b", "로프웨이")}
+LEG = {"walk": ("#ef7229", "걷기"), "transit": ("#1b2a44", "기차 · 전차 · 지하철"), "car": ("#7b8ca3", "버스 · 차"), "boat": ("#1f8fbf", "배"), "rope": ("#e5483b", "로프웨이")}
 def route_block(slug):
     r = ROUTES[slug]; st = r["stops"]
     modes = [m for m in dict.fromkeys(x[4] for x in st[:-1]) if m]
