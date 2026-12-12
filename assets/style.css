@@ -83,3 +83,12 @@ header.top .snav .wrap{justify-content:flex-start;height:auto;display:flex;gap:8
 .jpmap .pin b{position:absolute;top:-6px;right:-10px;background:var(--orange);color:#fff;font-size:10px;font-weight:900;padding:1px 6px;border-radius:999px;white-space:nowrap}
 .jpmap .pin span{margin-top:3px;font-size:clamp(10px,2.8vw,13px);font-weight:900;color:var(--navy);background:rgba(255,255,255,.92);padding:1px 7px;border-radius:999px;white-space:nowrap}
 .jpmap .pin:hover img{transform:scale(1.08);transition:.2s}
+/* 지역 페이지 동선 지도 */
+.rmap{height:clamp(300px,80vw,440px);border-radius:18px;overflow:hidden;margin:6px 0 12px;box-shadow:0 4px 18px rgba(27,36,51,.12);z-index:0}
+.rnum b{display:grid;place-items:center;width:26px;height:26px;font-size:13px!important;border-radius:50%;background:#e5483b;color:#fff;font-weight:900;font-size:14px;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.rlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted,#667);margin:0 0 10px}
+.rlegend i{display:inline-block;width:22px;height:0;border-top:4px solid;vertical-align:middle;margin-right:5px}
+.rlist{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px}
+.rlist li{display:flex;align-items:center;gap:8px}
+.rlist li b{flex:0 0 22px;height:22px;border-radius:50%;background:#e5483b;color:#fff;font-size:12px;display:grid;place-items:center}
+.rlist li small{color:#8a8f99;margin-left:auto;white-space:nowrap}

@@ -146,6 +146,40 @@ for e in eps:
         if os.path.exists(path): put_header(path, pre, series_of(e))
 if os.path.exists("privacy.html"): put_header("privacy.html", "")
 
+# ---------- 지역 페이지 동선 지도 (tools/routes.json) ----------
+ROUTES = json.load(open("tools/routes.json")) if os.path.exists("tools/routes.json") else {}
+LEG = {"walk": ("#ef7229", "걷기"), "tram": ("#1b2a44", "노면전차 · 대중교통"), "rope": ("#e5483b", "로프웨이")}
+def route_block(slug):
+    r = ROUTES[slug]; st = r["stops"]
+    modes = [m for m in dict.fromkeys(x[4] for x in st[:-1]) if m]
+    legend = "".join(f'<span><i style="border-color:{LEG[m][0]}"></i>{LEG[m][1]}</span>' for m in modes)
+    lis = "".join(f'<li><b>{i+1}</b>{e_(x[0])}<small>{e_(x[3])}</small></li>' for i, x in enumerate(st))
+    data = e_(json.dumps(r, ensure_ascii=False), quote=True)
+    return (f'<!--ROUTE-->\n  <h2>🗺️ 하루 동선 지도</h2>\n  <p class="lead" style="margin:-6px 0 12px">{e_(r["note"])}</p>\n'
+            f'  <div class="rmap" id="rmap" data-route="{data}"></div>\n  <div class="rlegend">{legend}</div>\n  <ol class="rlist">{lis}</ol>\n'
+            f'  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\n'
+            f'  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>\n  <script src="../assets/route.js" defer></script>\n  <!--/ROUTE-->')
+for e in eps:
+    if e["slug"] not in ROUTES: continue
+    for path in (f"{d(e)}/{e['slug']}.html", f"_upcoming/{d(e)}/{e['slug']}.html"):
+        if not os.path.exists(path): continue
+        t = open(path).read(); blk = route_block(e["slug"])
+        if "<!--ROUTE-->" in t:
+            t2 = re.sub(r"<!--ROUTE-->.*?<!--/ROUTE-->", lambda m: blk, t, flags=re.S)
+        else:
+            i = t.find("<h2>", t.find("<h2>한눈에 보기</h2>") + 5)
+            t2 = t[:i] + blk + "\n\n  " + t[i:]
+        if t2 != t: open(path, "w").write(t2)
+
+# ---------- CSS/JS 캐시 갱신: 파일이 바뀌면 ?v= 값이 바뀌어 폰에서도 새로 받아요 ----------
+import hashlib, glob as _g
+ver = {f: hashlib.md5(open(f"assets/{f}", "rb").read()).hexdigest()[:8] for f in ("style.css", "aff.js", "route.js") if os.path.exists(f"assets/{f}")}
+for path in _g.glob("*.html") + _g.glob("*/*.html") + _g.glob("_upcoming/*/*.html"):
+    t = open(path).read(); t2 = t
+    for f, v in ver.items():
+        t2 = re.sub(r'(assets/' + re.escape(f) + r')(\?v=\w+)?"', r'\1?v=' + v + '"', t2)
+    if t2 != t: open(path, "w").write(t2)
+
 today = now.astimezone(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
 old = open("sitemap.xml").read() if os.path.exists("sitemap.xml") else ""
 def lastmod(url, default):
