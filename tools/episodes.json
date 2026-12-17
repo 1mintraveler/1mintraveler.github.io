@@ -28,13 +28,15 @@
     "sub": "12월 19일부터 예약제 · 셔틀·코스·료칸"
   },
   {
-    "slug": "winter-3",
-    "name": "",
+    "slug": "nagoya",
+    "name": "나고야",
     "rank": "3편",
     "series": "winter",
-    "release_at": "2099-01-01T00:00:00Z",
-    "feature": "",
-    "sub": ""
+    "release_at": "2026-12-13T11:00:00Z",
+    "feature": "겨울 나고야 하루 코스",
+    "sub": "나고야성·히쓰마부시·빛의 터널 · 코스·맛집·숙소",
+    "dir": "japan",
+    "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MMjoM9b3m2KcunLGuShQ8rEI5b/6b9c1800-9d4d-40eb-af23-ff9c642229b9.jpg"
   },
   {
     "slug": "kagawa",

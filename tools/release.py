@@ -36,9 +36,12 @@ live = [e for e in eps if os.path.exists(f"{d(e)}/{e['slug']}.html")]
 newest = max(live, key=lambda e: e["release_at"])
 series_of = lambda e: e.get("series", "top10")
 
+def cov(e, pre=""):
+    return e.get("cover") or f'{pre}assets/img/covers/{e["slug"]}.jpg'
+
 def card(e, pre=""):
     if e in live:
-        return f'    <a class="card live" href="{pre}{d(e)}/{e["slug"]}.html"><img src="{pre}assets/img/covers/{e["slug"]}.jpg" alt="{e_(e["name"])}"><span class="rank">{e_(e["rank"])}</span><span class="go">지금 보기 →</span></a>'
+        return f'    <a class="card live" href="{pre}{d(e)}/{e["slug"]}.html"><img src="{cov(e, pre)}" alt="{e_(e["name"])}"><span class="rank">{e_(e["rank"])}</span><span class="go">지금 보기 →</span></a>'
     return f'    <div class="card empty locked"><div>{e_(e["rank"])}<small>곧 공개</small></div></div>'
 
 # 시리즈 순서: 가장 최근 공개 편 기준 내림차순. 공개된 편이 없는 시리즈는 숨김.
@@ -49,7 +52,7 @@ hero = f'''<section class="hero">
     <h1>{top["h1"]}</h1>
     <p class="lead">{top["hero_lead"]}</p>
     <a class="feature" href="{d(newest)}/{newest['slug']}.html">
-      <img src="assets/img/covers/{newest['slug']}.jpg" alt="{e_(newest['name'])}">
+      <img src="{cov(newest)}" alt="{e_(newest['name'])}">
       <div><span class="new">NEW</span><b>{e_(newest['feature'])}</b><p>{e_(newest['sub'])}</p><span class="cta">자세히 보기 →</span></div>
     </a>
   </section>
@@ -100,7 +103,7 @@ def jpmap(items, JM):
         (x, y), (px, py) = JM["P"][e["slug"]], JM["PIN"][e["slug"]]
         svg.append(f'<line x1="{x}" y1="{y}" x2="{px}" y2="{py}"/><circle cx="{x}" cy="{y}" r="9"/>')
         pins.append(f'<a class="pin" style="left:{px/W*100:.2f}%;top:{py/H*100:.2f}%" href="../{d(e)}/{e["slug"]}.html">'
-                    f'<img src="../assets/img/covers/{e["slug"]}.jpg" alt=""><b>{e_(e["rank"])}</b><span>{e_(e["name"])}</span></a>')
+                    f'<img src="{cov(e, "../")}" alt=""><b>{e_(e["rank"])}</b><span>{e_(e["name"])}</span></a>')
     svg.append("</svg>")
     return '  <div class="jpmap">' + "".join(svg) + "".join(pins) + '</div>\n'
 
@@ -119,7 +122,7 @@ for k in order:
 <meta name="description" content="{e_(cfg["lead"])}">
 <meta property="og:title" content="1분여행 · {e_(cfg["nav"])}">
 <meta property="og:description" content="{e_(cfg["lead"])}">
-<meta property="og:image" content="https://1mintraveler.github.io/assets/img/covers/{cover['slug']}.jpg">
+<meta property="og:image" content="{cov(cover, "https://1mintraveler.github.io/")}">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
