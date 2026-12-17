@@ -7,7 +7,8 @@
     "dir": "korea",
     "release_at": "2026-12-12T06:00:00Z",
     "feature": "크리스마스 빌리지 부산 2026",
-    "sub": "12월 25일까지 · 기간·요금·가는 법·반나절 코스"
+    "sub": "12월 25일까지 · 기간·요금·가는 법·반나절 코스",
+    "title_on_cover": true
   },
   {
     "slug": "sapporo",
@@ -16,7 +17,8 @@
     "series": "winter",
     "release_at": "2026-12-01T03:50:00Z",
     "feature": "겨울 삿포로 1박 2일",
-    "sub": "눈 덮인 도시와 화이트 일루미네이션 · 코스·맛집·숙소"
+    "sub": "눈 덮인 도시와 화이트 일루미네이션 · 코스·맛집·숙소",
+    "title_on_cover": true
   },
   {
     "slug": "ginzan",
@@ -25,7 +27,8 @@
     "series": "winter",
     "release_at": "2026-12-03T13:00:00Z",
     "feature": "겨울 긴잔온천 반나절",
-    "sub": "12월 19일부터 예약제 · 셔틀·코스·료칸"
+    "sub": "12월 19일부터 예약제 · 셔틀·코스·료칸",
+    "tag": "눈 내린 다이쇼 온천 거리"
   },
   {
     "slug": "nagoya",
@@ -36,7 +39,8 @@
     "feature": "겨울 나고야 하루 코스",
     "sub": "나고야성·히쓰마부시·빛의 터널 · 코스·맛집·숙소",
     "dir": "japan",
-    "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MMjoM9b3m2KcunLGuShQ8rEI5b/6b9c1800-9d4d-40eb-af23-ff9c642229b9.jpg"
+    "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MMjoM9b3m2KcunLGuShQ8rEI5b/6b9c1800-9d4d-40eb-af23-ff9c642229b9.jpg",
+    "tag": "장어덮밥부터 빛의 터널까지"
   },
   {
     "slug": "kagawa",
@@ -45,7 +49,8 @@
     "release_at": "2026-12-07T10:00:00Z",
     "feature": "가가와 2박 3일",
     "sub": "정원·바다·우동까지 한 번에 · 코스·맛집·숙소",
-    "series": "top10"
+    "series": "top10",
+    "title_on_cover": true
   },
   {
     "slug": "nagasaki",
@@ -54,7 +59,8 @@
     "release_at": "2026-12-06T10:00:00Z",
     "feature": "나가사키 하루 코스",
     "sub": "걷기만 해도 특별해지는 도시 · 코스·맛집·숙소",
-    "series": "top10"
+    "series": "top10",
+    "title_on_cover": true
   },
   {
     "slug": "gifu",
@@ -63,7 +69,8 @@
     "release_at": "2026-12-05T13:00:00Z",
     "feature": "시라카와고·다카야마 1박 2일",
     "sub": "에도시대가 아직 숨 쉬는 곳 · 코스·맛집·숙소",
-    "series": "top10"
+    "series": "top10",
+    "title_on_cover": true
   },
   {
     "slug": "ishikawa",
@@ -72,7 +79,8 @@
     "release_at": "2026-12-04T10:00:00Z",
     "feature": "가나자와 하루 코스",
     "sub": "전통과 현대가 나란히 걷는 도시 · 코스·맛집·숙소",
-    "series": "top10"
+    "series": "top10",
+    "title_on_cover": true
   },
   {
     "slug": "okinawa",
@@ -81,7 +89,8 @@
     "release_at": "2026-11-30T03:00:00Z",
     "feature": "오키나와 북부 드라이브",
     "sub": "드라이브만으로도 감탄이 나오는 바다 · 코스·맛집·숙소",
-    "series": "top10"
+    "series": "top10",
+    "title_on_cover": true
   },
   {
     "slug": "mie",
@@ -90,7 +99,8 @@
     "release_at": "2026-11-28T13:00:00Z",
     "feature": "미에 이세 1박 2일",
     "sub": "일본 전통의 마음을 만나는 곳 · 코스·맛집·숙소",
-    "series": "top10"
+    "series": "top10",
+    "title_on_cover": true
   },
   {
     "slug": "nagano",
@@ -99,7 +109,8 @@
     "release_at": "2026-11-27T10:00:00Z",
     "feature": "나가노 1박 2일",
     "sub": "일본 알프스를 가장 가까이에서 · 코스·맛집·숙소",
-    "series": "top10"
+    "series": "top10",
+    "title_on_cover": true
   },
   {
     "slug": "miyagi",
@@ -108,7 +119,8 @@
     "release_at": "2026-11-26T00:00:00Z",
     "feature": "미야기",
     "sub": "코스·맛집·숙소",
-    "series": "top10"
+    "series": "top10",
+    "title_on_cover": true
   },
   {
     "slug": "kochi",
@@ -117,7 +129,8 @@
     "release_at": "2026-11-27T03:00:00Z",
     "feature": "고치",
     "sub": "코스·맛집·숙소",
-    "series": "top10"
+    "series": "top10",
+    "title_on_cover": true
   },
   {
     "slug": "shimane",
@@ -126,7 +139,8 @@
     "release_at": "2026-11-25T00:00:00Z",
     "feature": "시마네",
     "sub": "코스·맛집·숙소",
-    "series": "top10"
+    "series": "top10",
+    "title_on_cover": true
   },
   {
     "slug": "dreampark",
@@ -136,6 +150,7 @@
     "dir": "special",
     "release_at": "2026-12-09T09:30:00Z",
     "feature": "꿈의 테마파크 · 디즈니 & 유니버설",
-    "sub": "이용권과 근처 호텔까지 한 번에"
+    "sub": "이용권과 근처 호텔까지 한 번에",
+    "title_on_cover": true
   }
 ]

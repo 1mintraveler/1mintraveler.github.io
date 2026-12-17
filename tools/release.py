@@ -39,9 +39,17 @@ series_of = lambda e: e.get("series", "top10")
 def cov(e, pre=""):
     return e.get("cover") or f'{pre}assets/img/covers/{e["slug"]}.jpg'
 
+KICK = {"winter": "겨울", "korea": "국내", "top10": "일본", "natgeo": "2027 세계", "special": "특별편"}
+def title_ov(e):
+    """표지에 이름이 안 들어간 편은 카드 위에 '겨울 / 도시 이름 / 한 줄 소개'를 얹어요. (앞으로 올리는 편은 기본으로 표시)"""
+    if e.get("title_on_cover"): return ""
+    k = KICK.get(series_of(e), "")
+    return (f'<span class="ttl">{f"<small>{e_(k)}</small>" if k else ""}<strong>{e_(e["name"])}</strong>'
+            f'<em>{e_(e.get("tag") or e.get("feature", ""))}</em></span>')
+
 def card(e, pre=""):
     if e in live:
-        return f'    <a class="card live" href="{pre}{d(e)}/{e["slug"]}.html"><img src="{cov(e, pre)}" alt="{e_(e["name"])}"><span class="rank">{e_(e["rank"])}</span><span class="go">지금 보기 →</span></a>'
+        return f'    <a class="card live" href="{pre}{d(e)}/{e["slug"]}.html"><img src="{cov(e, pre)}" alt="{e_(e["name"])}">{title_ov(e)}<span class="rank">{e_(e["rank"])}</span><span class="go">지금 보기 →</span></a>'
     return f'    <div class="card empty locked"><div>{e_(e["rank"])}<small>곧 공개</small></div></div>'
 
 # 시리즈 순서: 가장 최근 공개 편 기준 내림차순. 공개된 편이 없는 시리즈는 숨김.
