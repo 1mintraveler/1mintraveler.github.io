@@ -44,7 +44,7 @@ def title_ov(e):
     """표지에 이름이 안 들어간 편은 카드 위에 '겨울 / 도시 이름 / 한 줄 소개'를 얹어요. (앞으로 올리는 편은 기본으로 표시)"""
     if e.get("title_on_cover"): return ""
     k = KICK.get(series_of(e), "")
-    return (f'<span class="ttl">{f"<small>{e_(k)}</small>" if k else ""}<strong>{e_(e["name"])}</strong>'
+    return (f'<span class="ttl">{f"<small>{e_(k)}</small>" if k else ""}<strong{' class="long"' if len(e["name"]) >= 4 else ""}>{e_(e["name"])}</strong>'
             f'<em>{e_(e.get("tag") or e.get("feature", ""))}</em></span>')
 
 def card(e, pre=""):
