@@ -11,8 +11,8 @@
       L.polyline([pts[i],pts[i+1]],style[r.stops[i][4]]||style.tram).addTo(map);
     }
     r.stops.forEach(function(s,i){
-      var ic=L.divIcon({className:'rnum',html:'<b>'+(i+1)+'</b>',iconSize:[26,26],iconAnchor:[13,13]});
-      L.marker([s[1],s[2]],{icon:ic}).addTo(map).bindTooltip((i+1)+'. '+s[0],{direction:'top',offset:[0,-14]});
+      var ic=L.divIcon({className:'rnum',html:'<b>'+(i+1)+'</b>',iconSize:[32,32],iconAnchor:[16,16]});
+      L.marker([s[1],s[2]],{icon:ic,zIndexOffset:1000-i}).addTo(map).bindTooltip((i+1)+'. '+s[0],{direction:'top',offset:[0,-16]});
     });
     var b=L.latLngBounds(pts);map.fitBounds(b,{padding:[34,34]});
     setTimeout(function(){map.invalidateSize();map.fitBounds(b,{padding:[34,34]});},250);
