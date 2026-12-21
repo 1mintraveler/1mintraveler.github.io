@@ -102,3 +102,9 @@ header.top .snav .wrap{justify-content:flex-start;height:auto;display:flex;gap:6
 .snav{position:relative}
 .snav::after{content:"";position:absolute;top:1px;right:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(250,246,240,0),var(--bg,#faf6f0));pointer-events:none}
 .rnum b{width:32px!important;height:32px!important;font-size:15px!important}
+/* 세계편: 대륙 칸 + 대륙 지도 */
+.ctabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.ctabs a{font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--line,#e5ded3);color:var(--navy)}
+.wmap circle.soon{fill:#b9c3cc;stroke:#fff;stroke-width:3}
+.wmap .soonlab{font-size:30px;font-weight:700;fill:#8996a2}
+.wmap .pin b{display:none}

@@ -11,6 +11,8 @@ now = dt.datetime.now(dt.timezone.utc)
 e_ = html.escape
 
 SERIES = {
+  "world": dict(nav="세계", title="🌍 1분 세계여행", lead="대륙별로 모아보는 세계 여행. 내셔널지오그래픽이 뽑은 2027 가볼 곳부터 하나씩 채워가요.",
+                pill="세계편", h1="1분이면 떠나는<br>세계 여행", hero_lead="내셔널지오그래픽 Best of the World 2027에 오른 25곳을 대륙별로 채워가요. 릴스로 1분 만에 먼저 보고, 여기서 가는 법·코스·숙소·체험까지 확인하세요.", map="world"),
   "korea": dict(nav="국내 여행", title="🇰🇷 1분 국내 여행", lead="지금 가기 좋은 국내 여행지와 축제를 지도와 함께 정리해요.",
                 pill="한국편", h1="1분이면 떠나는<br>국내 여행", hero_lead="1년에 한 번 열리는 축제부터 주말에 다녀오기 좋은 곳까지. 릴스로 1분 만에 먼저 보고, 여기서 기간·요금·가는 법을 확인하세요.", map="kr"),
   "natgeo": dict(nav="세계 2027", title="🌍 내셔널지오그래픽이 뽑은 2027 가볼 곳", lead="내셔널지오그래픽 Best of the World 2027에 오른 25곳을 1분 영상과 코스로 정리해요.",
@@ -39,11 +41,12 @@ series_of = lambda e: e.get("series", "top10")
 def cov(e, pre=""):
     return e.get("cover") or f'{pre}assets/img/covers/{e["slug"]}.jpg'
 
+WORLD = json.load(open("tools/world.json")) if os.path.exists("tools/world.json") else {"places": {}, "cont": {}, "order": []}
 KICK = {"winter": "겨울", "korea": "국내", "top10": "일본", "natgeo": "2027 세계", "special": "특별편"}
 def title_ov(e):
     """표지에 이름이 안 들어간 편은 카드 위에 '겨울 / 도시 이름 / 한 줄 소개'를 얹어요. (앞으로 올리는 편은 기본으로 표시)"""
     if e.get("title_on_cover"): return ""
-    k = KICK.get(series_of(e), "")
+    k = WORLD["cont"].get(WORLD["places"].get(e["slug"], {}).get("cont", ""), {}).get("name") if series_of(e) == "world" else KICK.get(series_of(e), "")
     return (f'<span class="ttl">{f"<small>{e_(k)}</small>" if k else ""}<strong{' class="long"' if len(e["name"]) >= 4 else ""}>{e_(e["name"])}</strong>'
             f'<em>{e_(e.get("tag") or e.get("feature", ""))}</em></span>')
 
@@ -95,7 +98,7 @@ def put_header(path, pre, active=None):
     if t2 != t: open(path, "w").write(t2)
 
 os.makedirs("series", exist_ok=True)
-MAPS = {"jp": json.load(open("tools/jpmap.json")), "kr": json.load(open("tools/krmap.json"))}
+MAPS = {"jp": json.load(open("tools/jpmap.json")), "kr": json.load(open("tools/krmap.json")), "world": None}
 def jpmap(items, JM):
     """지도 + 지역 사진 핀. 지도 좌표(PIN)가 있는 공개 편만 표시. 일본(jp)·한국(kr) 공용."""
     W, H = JM["W"], JM["H"]
@@ -114,6 +117,43 @@ def jpmap(items, JM):
                     f'<img src="{cov(e, "../")}" alt=""><b>{e_(e["rank"])}</b><span>{e_(e["name"])}</span></a>')
     svg.append("</svg>")
     return '  <div class="jpmap">' + "".join(svg) + "".join(pins) + '</div>\n'
+
+def body_grid(cfg, items):
+    return (f'''  <h2>{cfg["title"]}</h2>
+  <p class="lead" style="margin:-6px 0 16px">공개된 편 {sum(e in live for e in items)}개 · 전체 {len(items)}편</p>
+  <div class="grid">
+{chr(10).join(card(e, "../") for e in items)}
+  </div>''')
+
+def world_sections(items):
+    """세계편: 대륙마다 칸을 나누고, 대륙 지도에 공개된 곳은 사진 핀, 아직인 곳은 회색 점으로 표시."""
+    out = []
+    bys = {e["slug"]: e for e in items}
+    for ck, C in WORLD["cont"].items():
+        slugs = [sl for sl in WORLD["order"] if WORLD["places"][sl]["cont"] == ck]
+        livep = [bys[sl] for sl in slugs if sl in bys and bys[sl] in live]
+        W, H = C["W"], C["H"]
+        svg = [f'<svg viewBox="0 0 {W} {H}" aria-hidden="true"><path class="land" d="{C["path"]}"/>']
+        pins = []
+        for sl in slugs:
+            x, y = WORLD["places"][sl]["xy"]; e = bys.get(sl)
+            if e and e in live:
+                px, py = WORLD["places"][sl].get("pin", [x, max(70, y - 90)])
+                svg.append(f'<line x1="{x}" y1="{y}" x2="{px}" y2="{py}"/><circle cx="{x}" cy="{y}" r="9"/>')
+                pins.append(f'<a class="pin" style="left:{px/W*100:.2f}%;top:{py/H*100:.2f}%" href="../{d(e)}/{e["slug"]}.html">'
+                            f'<img src="{cov(e, "../")}" alt=""><span>{e_(e["name"])}</span></a>')
+            else:
+                svg.append(f'<circle class="soon" cx="{x}" cy="{y}" r="8"/><text class="soonlab" x="{x}" y="{y+30}" text-anchor="middle">{e_(WORLD["places"][sl]["name"])}</text>')
+        svg.append("</svg>")
+        cards = "\n".join(card(e, "../") for e in livep) or '    <p class="lead" style="grid-column:1/-1;margin:0">곧 첫 여행지가 공개돼요.</p>'
+        out.append(f'''  <h2 id="{ck}">{e_(C["name"])}</h2>
+  <p class="lead" style="margin:-6px 0 12px">공개 {len(livep)}곳 · 예정 {len(slugs) - len(livep)}곳 — 회색 점은 곧 공개될 곳이에요</p>
+  <div class="jpmap wmap">{"".join(svg)}{"".join(pins)}</div>
+  <div class="grid">
+{cards}
+  </div>''')
+    nav = "".join(f'<a href="#{ck}">{e_(C["name"])}</a>' for ck, C in WORLD["cont"].items())
+    return f'  <nav class="ctabs">{nav}</nav>\n' + "\n\n".join(out) + "\n"
 
 foot = open("index.html").read()
 foot = foot[foot.index("<footer>"):].replace('href="privacy.html"', 'href="../privacy.html"')
@@ -142,11 +182,7 @@ for k in order:
     <h1>{cfg["h1"]}</h1>
     <p class="lead">{cfg["hero_lead"]}</p>
   </section>
-{jpmap(items, MAPS[cfg["map"]]) if cfg.get("map") else ""}  <h2>{cfg["title"]}</h2>
-  <p class="lead" style="margin:-6px 0 16px">공개된 편 {sum(e in live for e in items)}개 · 전체 {len(items)}편</p>
-  <div class="grid">
-{chr(10).join(card(e, "../") for e in items)}
-  </div>
+{world_sections(items) if k == "world" else (jpmap(items, MAPS[cfg["map"]]) if cfg.get("map") else "") + body_grid(cfg, items)}
   <p style="margin:28px 0 8px"><a class="back" href="../">← 1분여행 홈으로</a></p>
 </main>
 
