@@ -108,3 +108,35 @@ header.top .snav .wrap{justify-content:flex-start;height:auto;display:flex;gap:6
 .wmap circle.soon{fill:#b9c3cc;stroke:#fff;stroke-width:3}
 .wmap .soonlab{font-size:30px;font-weight:700;fill:#8996a2}
 .wmap .pin b{display:none}
+/* 장소 사진 (작은 사진 → 크게) */
+.ph::after{content:"";display:block;clear:both}
+.pt{float:right;margin:2px 0 6px 12px;padding:0;border:0;background:none;border-radius:10px;overflow:hidden;cursor:pointer;line-height:0}
+.pt img{width:104px;height:78px;object-fit:cover;display:block}
+.pt:focus-visible{outline:3px solid #ef7229;outline-offset:2px}
+.ph.open .pt{display:none}
+.pb{clear:both;margin:10px 0 0;cursor:pointer}
+.pb img{width:100%;height:auto;display:block;border-radius:14px}
+.pb figcaption{font-size:14px;line-height:1.5;margin-top:8px}
+.pb small{display:block;font-size:12px;opacity:.7}
+.ptip{margin:26px 0 -14px;font-size:14px;opacity:.8}
+.psrc{margin:24px 0;font-size:14px}.psrc summary{cursor:pointer;padding:10px 0}.psrc ul{padding-left:18px;line-height:1.8}.psrc a{text-decoration:underline}
+/* 메인: 지역 고르기 */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;display:block;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--navy);color:#fff;box-shadow:0 4px 18px rgba(27,36,51,.12)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 100%}
+.tile span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;background:linear-gradient(rgba(12,20,40,.15),rgba(12,20,40,.78))}
+.tile i{font-style:normal;font-size:22px;line-height:1.2}
+.tile b{font-size:20px;font-weight:900;line-height:1.3}
+.tile small{font-size:13px;font-weight:700;color:#ffd9a8}
+.tile.wait{background:#fff;color:var(--navy);border:1.5px dashed #cfc4b2;box-shadow:none}
+.tile.wait span{background:none}
+.tile.wait small{color:var(--muted)}
+/* 일본: 지역 구분 */
+.ctabs a i,h2.reg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+h2.reg{scroll-margin-top:120px}
+h2.reg i{width:15px;height:15px;margin-right:9px}
+h2.reg small{font-size:15px;font-weight:700;color:var(--muted)}
+.ctabs{margin-bottom:14px}
+.jpmap .pin{--c:#e5483b}
+.jpmap .pin img{border-color:var(--c);object-position:center 100%}

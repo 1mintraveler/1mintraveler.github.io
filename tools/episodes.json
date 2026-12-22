@@ -8,7 +8,8 @@
     "release_at": "2026-12-12T06:00:00Z",
     "feature": "크리스마스 빌리지 부산 2026",
     "sub": "12월 25일까지 · 기간·요금·가는 법·반나절 코스",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "korea"
   },
   {
     "slug": "sapporo",
@@ -18,7 +19,9 @@
     "release_at": "2026-12-01T03:50:00Z",
     "feature": "겨울 삿포로 1박 2일",
     "sub": "눈 덮인 도시와 화이트 일루미네이션 · 코스·맛집·숙소",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "hokkaido"
   },
   {
     "slug": "ginzan",
@@ -28,7 +31,9 @@
     "release_at": "2026-12-03T13:00:00Z",
     "feature": "겨울 긴잔온천 반나절",
     "sub": "12월 19일부터 예약제 · 셔틀·코스·료칸",
-    "tag": "눈 내린 다이쇼 온천 거리"
+    "tag": "눈 내린 다이쇼 온천 거리",
+    "group": "japan",
+    "region": "tohoku"
   },
   {
     "slug": "nagoya",
@@ -40,7 +45,9 @@
     "sub": "나고야성·히쓰마부시·빛의 터널 · 코스·맛집·숙소",
     "dir": "japan",
     "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MMjoM9b3m2KcunLGuShQ8rEI5b/6b9c1800-9d4d-40eb-af23-ff9c642229b9.jpg",
-    "tag": "장어덮밥부터 빛의 터널까지"
+    "tag": "장어덮밥부터 빛의 터널까지",
+    "group": "japan",
+    "region": "chubu"
   },
   {
     "slug": "osaka",
@@ -52,7 +59,9 @@
     "feature": "겨울 오사카 하루 코스",
     "sub": "간사이공항 가는 법·일루미네이션·먹방 · 코스·맛집·숙소",
     "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MMjoM9b3m2KcunLGuShQ8rEI5b/85d51b11-c6db-443d-ace1-7ec1efbdc258.jpg",
-    "tag": "먹다 보면 하루가 끝나는 식도락 도시"
+    "tag": "먹다 보면 하루가 끝나는 식도락 도시",
+    "group": "japan",
+    "region": "kansai"
   },
   {
     "slug": "hakodate",
@@ -63,7 +72,9 @@
     "release_at": "2026-12-20T11:00:00Z",
     "feature": "겨울 하코다테 하루 코스",
     "sub": "인천 직항·크리스마스 판타지·고료카쿠 별빛 · 코스·맛집·숙소",
-    "tag": "눈 내린 항구 도시의 겨울"
+    "tag": "눈 내린 항구 도시의 겨울",
+    "group": "japan",
+    "region": "hokkaido"
   },
   {
     "slug": "kagawa",
@@ -73,7 +84,9 @@
     "feature": "가가와 2박 3일",
     "sub": "정원·바다·우동까지 한 번에 · 코스·맛집·숙소",
     "series": "top10",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "chugoku"
   },
   {
     "slug": "nagasaki",
@@ -83,7 +96,9 @@
     "feature": "나가사키 하루 코스",
     "sub": "걷기만 해도 특별해지는 도시 · 코스·맛집·숙소",
     "series": "top10",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "kyushu"
   },
   {
     "slug": "gifu",
@@ -93,7 +108,9 @@
     "feature": "시라카와고·다카야마 1박 2일",
     "sub": "에도시대가 아직 숨 쉬는 곳 · 코스·맛집·숙소",
     "series": "top10",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "chubu"
   },
   {
     "slug": "ishikawa",
@@ -103,7 +120,9 @@
     "feature": "가나자와 하루 코스",
     "sub": "전통과 현대가 나란히 걷는 도시 · 코스·맛집·숙소",
     "series": "top10",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "chubu"
   },
   {
     "slug": "okinawa",
@@ -113,7 +132,9 @@
     "feature": "오키나와 북부 드라이브",
     "sub": "드라이브만으로도 감탄이 나오는 바다 · 코스·맛집·숙소",
     "series": "top10",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "kyushu"
   },
   {
     "slug": "mie",
@@ -123,7 +144,9 @@
     "feature": "미에 이세 1박 2일",
     "sub": "일본 전통의 마음을 만나는 곳 · 코스·맛집·숙소",
     "series": "top10",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "kansai"
   },
   {
     "slug": "nagano",
@@ -133,7 +156,9 @@
     "feature": "나가노 1박 2일",
     "sub": "일본 알프스를 가장 가까이에서 · 코스·맛집·숙소",
     "series": "top10",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "chubu"
   },
   {
     "slug": "miyagi",
@@ -143,7 +168,9 @@
     "feature": "미야기",
     "sub": "코스·맛집·숙소",
     "series": "top10",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "tohoku"
   },
   {
     "slug": "kochi",
@@ -153,7 +180,9 @@
     "feature": "고치",
     "sub": "코스·맛집·숙소",
     "series": "top10",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "chugoku"
   },
   {
     "slug": "shimane",
@@ -163,7 +192,9 @@
     "feature": "시마네",
     "sub": "코스·맛집·숙소",
     "series": "top10",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "chugoku"
   },
   {
     "slug": "dreampark",
@@ -174,7 +205,8 @@
     "release_at": "2026-12-09T09:30:00Z",
     "feature": "꿈의 테마파크 · 디즈니 & 유니버설",
     "sub": "이용권과 근처 호텔까지 한 번에",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "special"
   },
   {
     "slug": "niigata",
@@ -185,6 +217,8 @@
     "release_at": "2026-12-22T11:00:00Z",
     "feature": "니가타 · 쌀과 사케, 그리고 섬까지",
     "sub": "내셔널지오그래픽 2027 선정 · 가는 법·사도섬·숙소",
-    "title_on_cover": true
+    "title_on_cover": true,
+    "group": "japan",
+    "region": "chubu"
   }
 ]
