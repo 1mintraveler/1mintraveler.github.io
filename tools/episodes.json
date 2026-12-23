@@ -236,5 +236,21 @@
       5.414,
       100.329
     ]
+  },
+  {
+    "slug": "chengdu",
+    "name": "청두",
+    "rank": "3편",
+    "series": "world",
+    "group": "asia",
+    "dir": "world",
+    "release_at": "2026-12-24T10:00:00Z",
+    "feature": "청두 · 내 컨디션대로 걷는 여행",
+    "sub": "내셔널지오그래픽 2027 선정 · 체력에 맞춰 코스가 바뀌어요",
+    "title_on_cover": true,
+    "ll": [
+      30.573,
+      104.066
+    ]
   }
 ]
