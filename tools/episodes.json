@@ -220,5 +220,21 @@
     "title_on_cover": true,
     "group": "japan",
     "region": "chubu"
+  },
+  {
+    "slug": "penang",
+    "name": "페낭",
+    "rank": "2편",
+    "series": "world",
+    "group": "asia",
+    "dir": "world",
+    "release_at": "2026-12-23T11:00:00Z",
+    "feature": "페낭 · 골목마다 이야기가 있는 섬",
+    "sub": "내셔널지오그래픽 2027 선정 · 조지타운·페낭힐·숙소",
+    "title_on_cover": true,
+    "ll": [
+      5.414,
+      100.329
+    ]
   }
 ]
