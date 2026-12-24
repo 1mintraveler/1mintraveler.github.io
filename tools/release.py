@@ -38,6 +38,10 @@ for e in eps:
 
 live = [e for e in eps if os.path.exists(f"{d(e)}/{e['slug']}.html")]
 newest = max(live, key=lambda e: e["release_at"])
+# 메인 맨 위 NEW 자리: 가장 최근 편 + 그보다 3일 안에 공개된 편, 최대 NEW_MAX 곳을 함께 보여줘요
+NEW_MAX = 2
+_t = lambda e: dt.datetime.fromisoformat(e["release_at"].replace("Z", "+00:00"))
+news = [e for e in sorted(live, key=_t, reverse=True) if _t(newest) - _t(e) <= dt.timedelta(days=3)][:NEW_MAX]
 series_of = lambda e: e.get("series", "top10")
 def group_of(e):
     """어느 메뉴에 넣을지: group 을 적으면 그대로, 없으면 series(옛 이름)와 world.json 의 대륙으로 정해요."""
@@ -63,21 +67,24 @@ def title_ov(e):
 
 def card(e, pre=""):
     if e in live:
-        return f'    <a class="card live" href="{pre}{d(e)}/{e["slug"]}.html"><img src="{cov(e, pre)}" alt="{e_(e["name"])}">{title_ov(e)}{'<span class="rank">NEW</span>' if e is newest else ""}<span class="go">지금 보기 →</span></a>'
+        return f'    <a class="card live" href="{pre}{d(e)}/{e["slug"]}.html"><img src="{cov(e, pre)}" alt="{e_(e["name"])}">{title_ov(e)}{'<span class="rank">NEW</span>' if e in news else ""}<span class="go">지금 보기 →</span></a>'
     return f'    <div class="card empty locked"><div>{e_(e["name"])}<small>곧 공개</small></div></div>'
 
 order = list(GROUPS)
 shown = [e for e in eps if e["release_at"] < "2090"]
 of = {g: [e for e in shown if group_of(e) == g] for g in order}
 live_of = {g: sorted((e for e in of[g] if e in live), key=lambda e: e["release_at"], reverse=True) for g in order}
+def feat(e):
+    return f'''    <a class="feature" href="{d(e)}/{e['slug']}.html">
+      <img src="{cov(e)}" alt="{e_(e['name'])}">
+      <div><span class="new">NEW</span><b>{e_(e['feature'])}</b><p>{e_(e['sub'])}</p><span class="cta">자세히 보기 →</span></div>
+    </a>'''
+feats = "\n".join(feat(e) for e in news)
 hero = f'''<section class="hero">
     <span class="pill">1분여행</span>
     <h1>1분이면 떠나는<br>세계 여행</h1>
     <p class="lead">{LEAD}</p>
-    <a class="feature" href="{d(newest)}/{newest['slug']}.html">
-      <img src="{cov(newest)}" alt="{e_(newest['name'])}">
-      <div><span class="new">NEW</span><b>{e_(newest['feature'])}</b><p>{e_(newest['sub'])}</p><span class="cta">자세히 보기 →</span></div>
-    </a>
+{feats}
   </section>
   <div class="rule"></div>'''
 def tile(g):
