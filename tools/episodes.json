@@ -252,5 +252,21 @@
       30.573,
       104.066
     ]
+  },
+  {
+    "slug": "biei",
+    "name": "비에이",
+    "series": "top10",
+    "group": "japan",
+    "region": "hokkaido",
+    "dir": "japan",
+    "release_at": "2026-12-24T01:30:00Z",
+    "feature": "겨울 비에이 · 나에게 맞는 루트 찾기",
+    "sub": "네 번만 누르면 투어와 2일 코스가 나와요 · 청의 호수·닝구르테라스·오타루",
+    "title_on_cover": true,
+    "ll": [
+      43.588,
+      142.467
+    ]
   }
 ]
