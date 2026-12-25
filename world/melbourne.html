@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>멜버른 루트 찾기 · 컨디션 맞춤 코스 · 펭귄과 그레이트 오션 로드 | 1분여행</title>
+<meta name="description" content="내 체력에 맞춰 바뀌는 멜버른 여행 코스. 며칠 가는지, 얼마나 걸을 수 있는지 고르면 카페 골목, 세인트킬다, 필립 아일랜드 펭귄, 그레이트 오션 로드까지 1~3일 루트와 지도가 나와요.">
+<meta property="og:title" content="내 컨디션에 맞는 멜버른 루트 찾기">
+<meta property="og:description" content="다섯 번만 누르면 1~3일 코스가 나와요 | 1분여행">
+<meta property="og:image" content="https://1mintraveler.github.io/assets/img/melbourne/p-brighton.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600&display=swap">
+<style>
+:root{color-scheme:light;--navy:#1b2433;--or:#ef7229;--btn:#c4500f;--cream:#faf6ef;--line:#e8dfd0;--mut:#62646c;--soft:#fff0e4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--cream);color:var(--navy);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(34px,10vw,52px)/1.2 'Noto Serif KR',serif}
+h2{font-size:26px;font-weight:900;line-height:1.3}h3{font-size:19px;font-weight:900;line-height:1.35}
+.in{max-width:720px;margin:0 auto;padding:44px 20px 0}.sub{color:var(--mut);margin:6px 0 18px}
+button,.btn{font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--navy);padding:10px 16px;cursor:pointer}
+.btn{display:grid;place-items:center;text-align:center;text-decoration:none}.go{background:var(--btn);border-color:var(--btn);color:#fff}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--or);color:#8a3305}
+:focus-visible{outline:3px solid #2f6fd0;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:9;background:rgba(250,246,239,.94);border-bottom:1px solid var(--line)}
+.top div{max-width:760px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.top a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+.top i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:15px}
+.top a+a{font-size:14px;font-weight:700;color:var(--btn)}
+.foot{max-width:720px;margin:0 auto;padding:28px 20px 40px;font-size:14px;color:var(--mut)}.foot a{color:inherit}
+</style>
+<header class="top cd"><div><a href="../"><i>1</i>1분여행</a><a href="https://www.instagram.com/1min_traveler/" target="_blank" rel="noopener">@1min_traveler</a></div></header>
+
+<main>
+<style>
+.hero{position:relative;height:min(86svh,760px);min-height:560px;overflow:hidden;--s1:#a9d8ea;--s2:#fdeccb;--c1:#8fb4c6;--w1:#3f9fb5;--w2:#7cc7cb;--d1:#f0d5a2;--d2:#dcb67a;--k:1;--pg:0;--win:0;color:var(--navy)}
+.hero.night{--s1:#10182f;--s2:#473a63;--c1:#1f2947;--w1:#17324f;--w2:#2b5470;--d1:#8b7a72;--d2:#665a5c;--k:.6;--pg:1;--win:1;color:#fff}
+#bx{filter:brightness(var(--k));transition:filter .8s}
+.pg{opacity:var(--pg);animation:wd .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes wd{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.hero svg,.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero svg *{transition:fill .8s,stroke .8s,stop-color .8s,opacity .8s}
+.hero .tx{position:relative;max-width:720px;margin:0 auto;padding:36px 20px 0}
+.hero .tx p{font-weight:500;font-size:17px;margin-top:12px;max-width:19em}
+.hero .ft{position:absolute;left:20px;right:20px;bottom:24px;max-width:680px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:8px}
+</style>
+<section class="hero" id="hero">
+<svg viewBox="0 0 400 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="브라이튼 해변에 줄지어 선 알록달록한 오두막과 바다 건너 멜버른 시내 그림. 밤에는 작은 펭귄들이 해변을 걸어요">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".62" style="stop-color:var(--s2)"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset="1" style="stop-color:var(--w2)"/></linearGradient></defs>
+<rect x="-600" width="1600" height="760" fill="url(#sk)"/>
+<circle cx="322" cy="318" r="26" fill="#fff6dc" opacity=".95"/>
+<g id="cty"></g>
+<rect x="-600" y="404" width="1600" height="130" fill="url(#sea)"/>
+<path d="M-600 500Q-460 486-320 500T-40 500T240 500T520 500T800 500T1000 500V540H-600Z" fill="#fff" opacity=".55"/>
+<path d="M-600 512Q-460 500-320 512T-40 512T240 512T520 512T800 512T1000 512V760H-600Z" style="fill:var(--d1)"/>
+<path d="M-600 640Q-200 622 200 638T1000 632V760H-600Z" style="fill:var(--d2)"/>
+<g id="bx"></g><g id="pgs"></g>
+</svg>
+<canvas id="leaf" aria-hidden="true"></canvas>
+<div class="tx"><h1>내 컨디션대로<br>걷는 멜버른</h1><p>오늘 얼마나 걸을 수 있는지 고르면 코스가 바뀌어요.</p></div>
+<div class="ft"><a class="btn go" href="#find" data-to="find">내 루트 찾기</a><button id="dn" type="button">밤 보기</button></div>
+</section>
+
+<style>
+.f fieldset{border:0;padding:0;margin:0 0 20px}.f legend{font-weight:900;font-size:18px;padding:0;margin-bottom:8px}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:8px}.op button{min-height:58px}.op.c4{grid-template-columns:repeat(4,1fr)}.op.c3{grid-template-columns:repeat(3,1fr)}.op.c4 button,.op.c3 button{padding:6px 4px}
+.op small{display:block;font-weight:500;font-size:13px;color:var(--mut)}.op button[aria-pressed=true] small{color:#8a3305}
+.res{background:#fff;border:2.5px solid var(--or);border-radius:20px;padding:20px}
+.res .dl{list-style:none;margin:14px 0;padding:0}.res .dl li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:62px 1fr;gap:10px}.res .dl li:first-child{border:0}.res .dl b{color:var(--btn)}
+.why{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 14px}.why.warn{background:var(--navy);color:#fff}
+.chk{margin:0 0 14px;padding:0 0 0 20px;font-size:15px}.chk li{margin-bottom:4px}
+.two{display:grid;gap:8px}.sm{font-size:14px;color:var(--mut);margin-top:10px}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}.pics img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.pd{border-top:1px solid var(--line);padding-top:16px}.pd h3{margin-bottom:6px}.pd p{margin-bottom:10px}
+</style>
+<section class="in f" id="find"><h2>내 컨디션에 맞는 멜버른 루트</h2><p class="sub">다섯 번만 누르면 코스와 지도가 나와요.</p>
+<fieldset><legend>언제 가요?</legend><div class="op c4" data-k="s"><button type="button" data-v="0">여름<small>12~2월</small></button><button type="button" data-v="1">가을<small>3~5월</small></button><button type="button" data-v="2">겨울<small>6~8월</small></button><button type="button" data-v="3">봄<small>9~11월</small></button></div></fieldset>
+<fieldset><legend>멜버른에서 며칠 놀아요?</legend><div class="op c3" data-k="d"><button type="button" data-v="1">하루</button><button type="button" data-v="2">이틀</button><button type="button" data-v="3">사흘</button></div></fieldset>
+<fieldset><legend>평소 여행 체력은?</legend><div class="op c3" data-k="l"><button type="button" data-v="1">느긋하게<small>조금만 걸을래요</small></button><button type="button" data-v="2">적당히<small>보통이에요</small></button><button type="button" data-v="3">꽉 채워<small>밤까지 거뜬해요</small></button></div></fieldset>
+<fieldset><legend>시내 밖으로도 나가볼까요?</legend><div class="op" data-k="o"><button type="button" data-v="both">둘 다 갈래요<small>오션 로드와 펭귄</small></button><button type="button" data-v="gor">그레이트 오션 로드<small>절벽과 12사도 바위</small></button><button type="button" data-v="peng">퍼핑 빌리와 펭귄<small>숲속 기차, 펭귄 행진</small></button><button type="button" data-v="none">시내만<small>이동은 짧게</small></button></div></fieldset>
+<fieldset><legend>커피는 어때요?</legend><div class="op c3" data-k="h"><button type="button" data-v="y">매일 마셔요</button><button type="button" data-v="m">연하게만</button><button type="button" data-v="n">안 마셔요</button></div></fieldset>
+<div class="res" id="res" aria-live="polite"><h3 id="rt">다섯 가지를 골라주세요</h3><div id="rb"></div></div></section>
+
+<style>
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-bottom:12px}.seg button{padding:8px 4px}
+.mood{background:var(--navy);color:#fff;border-radius:20px;padding:16px;margin-bottom:12px}.mood b{display:block;margin-bottom:8px}.mood .seg{margin:0 0 10px}.mood p{font-size:15px}
+.map{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#eef0df;aspect-ratio:350/360}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;width:44px;height:44px;min-height:0;margin:-22px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center}
+.pin[aria-pressed=true]{background:none}.pin i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--btn);color:#fff;border:2.5px solid #fff;display:grid;place-items:center;font-size:14px;font-weight:900;box-shadow:0 1px 5px #1b243366}
+.pin[aria-pressed=true] i{transform:scale(1.35)}
+.lb{position:absolute;background:#fff;border-radius:8px;padding:2px 7px;font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap;pointer-events:none;box-shadow:0 1px 4px #1b243340;transform:translate(-50%,-50%)}
+.st{list-style:none;margin:12px 0;padding:0}.st li{border-top:1px solid var(--line)}.st li:first-child{border:0}
+.st>li>button{width:100%;border:0;background:none;display:grid;grid-template-columns:104px 1fr;align-items:center;gap:12px;text-align:left;padding:11px 8px;border-radius:12px;font-weight:400}.st>li>button[aria-pressed=true]{background:var(--soft);color:var(--navy)}
+.tn{position:relative;display:block;min-height:36px}.tn img{display:block;width:104px;height:78px;object-fit:cover;border-radius:12px}.tn i{position:absolute;left:-6px;top:-6px;border:2px solid #fff;font-style:normal;font-weight:900;color:#fff;background:var(--btn);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px}.tn.no{height:78px;background:#1f3b57;border-radius:12px}
+.st b{display:block;font-size:17px}.st span span{color:var(--mut)}.st em{font-style:normal;font-size:14px;font-weight:700;color:var(--btn)}
+.det{padding:0 0 14px}.det figure{margin:0 0 10px;border-radius:16px;overflow:hidden;background:var(--navy);color:#fff}.det img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.det figcaption{padding:10px 14px;font-size:15px}.det small{display:block;font-size:13px;color:#c9d0dc}
+.det ul{margin:0 0 12px;padding-left:20px}.det li{border:0!important;margin-bottom:4px}
+.cn{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:8px}.cn strong{font-size:17px;line-height:1.35;display:block}.cn small{display:block;color:var(--mut);font-size:13px}
+.eat{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 12px}.eat img{display:block;width:96px;height:96px;object-fit:cover;border-radius:14px}
+.src a{color:inherit}.src summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.src li{margin-bottom:6px}
+</style>
+<section class="in" id="course"><h2>내 루트 지도</h2><p class="sub" id="cs"></p>
+<div class="seg" id="sg"></div>
+<div class="mood"><b>이날 컨디션은 어때요?</b><div class="seg" id="mo"><button type="button" data-l="1">지쳤어요</button><button type="button" data-l="2">괜찮아요</button><button type="button" data-l="3">쌩쌩해요</button></div><p id="mt" aria-live="polite"></p></div>
+<div class="map" id="mp"></div><p class="sm" style="margin-top:6px">실제 위치에 맞춰 그린 약도예요. 원은 플린더스 스트리트역에서 떨어진 거리예요.</p>
+<ol class="st" id="sl"></ol>
+<div class="eat"><img src="../assets/img/melbourne/t-brunch.jpg" alt="플랫화이트와 아보카도 토스트"><div><h3 id="et"></h3><p id="ep"></p></div></div>
+<button type="button" id="cp" style="width:100%">같이 갈 친구에게 보낼 글 복사</button><p class="sm" id="cpm" aria-live="polite" style="white-space:pre-line"></p>
+<p class="sm">운영 시간과 투어 일정은 2026년 12월 25일에 확인한 정보예요. 출발 전에 한 번 더 확인하세요.</p><details class="src sm"><summary>사진 출처 보기</summary><ul id="srcs" style="padding-left:18px"></ul></details></section>
+
+<style>
+.now{background:var(--navy);color:#fff;border-radius:20px;padding:20px}
+.now input{font-family:inherit;font-size:17px;font-weight:700;width:100%;min-height:48px;border-radius:12px;border:0;padding:8px 12px;background:#fff;color:var(--navy)}
+.qk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 20px}.qk button{padding:6px 2px;font-size:14px}
+.now h3{font-size:25px;margin-bottom:12px}
+.now li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:12px 0;border-top:1px solid #46536b}.now ul{list-style:none;margin:0;padding:0}
+.now b{color:#ffb488}
+</style>
+<section class="in" id="now"><h2>내가 가는 날, 멜버른은?</h2><p class="sub">날짜를 바꾸면 문 여는 곳과 해 지는 시각이 바뀌어요.</p>
+<div class="now"><label for="date" style="display:block;font-weight:700;margin-bottom:6px">여행 날짜</label>
+<input type="date" id="date" min="2026-12-25" max="2027-12-31">
+<div class="qk" id="qk"></div>
+<div aria-live="polite"><h3 id="nh"></h3><ul id="nl"></ul></div></div></section>
+
+<style>
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(20px,calc(50vw - 340px)) 6px;scrollbar-width:none}
+.car article{flex:0 0 min(84vw,340px);scroll-snap-align:center;border-radius:20px;padding:22px;min-height:400px;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line)}
+.car article:nth-child(odd){background:var(--soft);border-color:#f7d5bd}
+.car ul{margin:4px 0 0;padding:14px 0 0;list-style:none;border-top:1px solid #dccfb9;display:grid;gap:9px}.car li{padding-left:22px;position:relative}.car li::before{content:"";position:absolute;left:3px;top:7px;width:6px;height:11px;border:solid var(--btn);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}.car .big{font-size:40px;font-weight:900;line-height:1.1;color:var(--btn)}
+.cat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.cat button{min-height:44px;padding:6px 14px;font-size:15px}
+.ht{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:10px}.ht p{margin:6px 0 12px}.ht.on{border:2.5px solid var(--or)}.ht em{font-style:normal;font-weight:700;color:var(--btn);font-size:14px}
+.pk{display:grid;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}.pk label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0}.pk input{width:24px;height:24px;accent-color:var(--btn);flex:none}.pk small{display:block;font-size:14px;color:var(--mut)}
+.nx{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.fix{position:sticky;bottom:0;z-index:8;margin-top:36px;background:rgba(250,246,239,.96);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px))}.fix a{max-width:680px;margin:0 auto}
+</style>
+<section id="tips"><div class="in"><h2>모르면 손해 보는 꿀팁</h2><p class="sub">궁금한 것만 골라 보고, 옆으로 넘기세요.</p><div class="cat" id="cat"></div></div>
+<div class="car" id="car" tabindex="0" aria-label="꿀팁 카드"></div>
+<div class="in" style="padding-top:0"><div class="nx"><button type="button" id="pv" aria-label="이전 팁">이전</button><button type="button" id="nt" aria-label="다음 팁">다음</button></div></div></section>
+<section class="in" id="stay"><h2>숙소는 한 곳이면 돼요</h2><p class="sub">근교 투어도 멜버른 시내에서 떠나서 짐을 옮기지 않아도 돼요.</p><div id="hts"></div></section>
+<section class="in"><div class="pk"><h3 id="pt">가방 싸기 전에 체크</h3><div id="pl"></div></div></section>
+<div class="fix" id="fix" style="visibility:hidden"><a class="btn go" href="#course" data-to="course">내 루트 다시 보기</a></div>
+</main>
+
+<footer class="foot"><p>운영 시간, 투어 일정, 요금은 바뀔 수 있어요. 예약 전에 한 번 더 확인하세요.</p><p style="margin-top:8px">※ 클룩과 아고다 버튼은 제휴 링크예요. 예약하면 1분여행이 수수료를 받을 수 있지만, 내는 가격은 같아요.</p><p style="margin-top:8px"><a href="../series/oceania.html">오세아니아 여행지 더 보기</a></p><p style="margin-top:8px">© 1분여행 · <a href="../privacy.html">개인정보처리방침</a></p></footer>
+
+<script src="../assets/aff.js?v=d1ee897a"></script>
+<script>
+{
+const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,how={behavior:still?'auto':'smooth',block:'start'};
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const shift=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n))},kd=s=>`${+s.slice(5,7)}월 ${+s.slice(8)}일`;
+all('[data-to]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.dataset.to).scrollIntoView(how)});
+// 첫 화면
+const BC=[['#c8443c','#fff'],['#2f7f86','#f6c945'],['#f2a63b','#fff'],['#3a5fa0','#fff'],['#e7e0cf','#c8443c'],['#4b8f5c','#fff'],['#d9668a','#fff'],['#2b4a6b','#7cc7cb']];
+$('cty').innerHTML=[-150,-124,-98,-70,-46,-20,4,26,50,72,96,118,140,162,186,208,232,256,280,306].map((x,i)=>{const h=[14,20,30,24,42,58,46,74,62,88,54,70,96,60,44,52,34,26,20,14][i],w=20;return`<rect x="${x}" y="${406-h}" width="${w}" height="${h+2}" style="fill:var(--c1)"/>${h>40?Array.from({length:Math.floor(h/14)},(_,j)=>`<rect x="${x+4+(i*j)%2*7}" y="${412-h+j*13}" width="4" height="5" fill="#ffd98a" style="opacity:var(--win)"/>`).join(''):''}`}).join('')+'<path d="M151 311V286" stroke-width="3" style="stroke:var(--c1)"/>';
+$('bx').innerHTML=Array.from({length:14},(_,i)=>{const x=-520+i*92,[a,b]=BC[i%8],k=i%4;return`<g transform="translate(${x} 0)"><path d="M6 640V652M70 640V652" stroke="#6b5136" stroke-width="7"/><rect width="76" height="86" y="554" fill="${a}"/>${k===0?Array.from({length:4},(_,j)=>`<rect y="${563+j*20}" width="76" height="10" fill="${b}"/>`).join(''):k===2?Array.from({length:4},(_,j)=>`<rect x="${5+j*19}" y="554" width="9" height="86" fill="${b}"/>`).join(''):k===1?`<circle cx="38" cy="585" r="15" fill="${b}"/>`:`<path d="M0 640L76 554V578L22 640Z" fill="${b}"/>`}<path d="M-7 558L38 514L83 558Z" fill="${b}"/><path d="M-7 558L38 514L83 558" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linejoin="round"/><rect x="24" y="590" width="28" height="50" fill="#fffaf0"/><path d="M38 590V640" stroke="#b9ab90" stroke-width="1.5"/><path d="M20 640H56L62 654H14Z" fill="#8c6a45"/></g>`}).join('');
+$('pgs').innerHTML=[[60,684,1],[104,676,.9],[142,687,1.05],[190,678,.92],[232,688,1.1],[280,677,.9],[318,686,1]].map(([x,y,k],i)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="pg" style="animation-delay:${-i*.23}s"><ellipse cy="-13" rx="9" ry="14" fill="#3b5f8f"/><ellipse cx="2.5" cy="-11" rx="6" ry="11" fill="#f7f4ec"/><circle cx="1" cy="-28" r="7" fill="#3b5f8f"/><path d="M6-28L14-26L6-24Z" fill="#23262e"/><circle cx="4" cy="-29" r="1.3" fill="#fff"/><path d="M-7-18Q-14-10-9-4" stroke="#2c4a73" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-4 1H4" stroke="#e7a48f" stroke-width="3" stroke-linecap="round"/></g></g>`).join('');
+function night(n){$('hero').classList.toggle('night',n);$('dn').textContent=n?'낮 보기':'밤 보기'}
+const h0=new Date().getHours();night(h0>=18||h0<6);$('dn').onclick=()=>night(!$('hero').classList.contains('night'));
+const cv=$('leaf'),cx=cv.getContext('2d');let W=0,H=0,fl=[];
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+const k=Math.max(W/400,H/760);fl=Array.from({length:Math.min(46,W/9)},(_,i)=>({s:i%2,x:Math.random()*W,y:i%2?Math.random()*(H-370*k):H-(760-412-Math.random()*80)*k,r:3+Math.random()*9,p:Math.random()*6}));if(still)paint(900)}
+function paint(t){cx.clearRect(0,0,W,H);const n=$('hero').classList.contains('night');fl.forEach(f=>{const a=.5+.5*Math.sin(t/700+f.p*3);if(f.s){if(n){cx.fillStyle=`rgba(255,250,230,${.25+a*.6})`;cx.beginPath();cx.arc(f.x,f.y,.8+f.r/9,0,7);cx.fill()}}else{cx.fillStyle=`rgba(255,255,255,${a*(n?.4:.75)})`;cx.fillRect(f.x-f.r,f.y,f.r*2,1.6)}})}
+let seen=true;function tick(t){if(seen&&W)paint(t);requestAnimationFrame(tick)}
+addEventListener('resize',size);if(!still)requestAnimationFrame(tick);
+// 링크
+const KL=u=>(window.AFF_KLOOK||'https://affiliate.klook.com/redirect?aid=146303&aff_adid=1615100&k_site=')+encodeURIComponent('https://www.klook.com/ko/activity/'+u);
+const AG=u=>(window.AFF_AGODA_CJ||'https://www.anrdoezrs.net/click-101946137-17341241')+'?url='+encodeURIComponent('https://www.agoda.com/ko-kr/'+u);
+const MAP=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+// 장소: 이름, 한 줄, 영어 이름, 위도, 경도, 사진, 알아둘 것, 클룩 [글, 주소]
+const P={
+brighton:['브라이튼 배스 박스','알록달록한 해변 오두막. 아침 햇살에 색이 가장 예뻐요','Brighton Bathing Boxes',-37.9177,144.9866,'brighton',['시내에서 샌드링엄 노선 기차를 타고 브라이튼 비치역에서 내려 걸어요','오두막은 주인이 있어요. 밖에서만 사진을 찍으세요','그늘이 없으니 모자를 챙기세요']],
+lanes:['카페 골목','디그레이브스 스트리트와 센터 플레이스에서 커피 한 잔','Degraves Street',-37.8176,144.9659,'lanes',['플린더스 스트리트역 바로 앞이에요','늦은 오후면 문을 닫는 카페가 많아요. 오전에 가세요']],
+qvm:['퀸 빅토리아 마켓','과일과 치즈, 갓 튀긴 도넛이 있는 오래된 시장','Queen Victoria Market',-37.8076,144.9568,'qvm',['월요일과 수요일 낮에는 쉬어요','오후 3시쯤 닫는 날이 많으니 오전에 가세요','무료 트램 구간 안에 있어요']],
+tram:['시티 서클 트램','35번 무료 트램에 앉아서 도심을 한 바퀴. 쉬는 시간이에요','City Circle Tram Route 35',0,0,'',['요금이 없어요. 카드를 찍지 않아도 돼요','오전 9시 30분부터 오후 5시쯤까지 다녀요','창가에 앉아 쉬면서 다음 갈 곳을 정하세요']],
+garden:['왕립 식물원','호수 너머로 도심이 보이는 산책길','Royal Botanic Gardens Melbourne',-37.8304,144.9796,'garden',['입장은 무료예요','오전 7시 30분에 열고, 10월부터 3월까지는 저녁 7시 30분에 닫아요','넓어서 호수 둘레만 걸어도 충분해요']],
+pier:['세인트킬다 피어','바다로 뻗은 부두에서 보는 석양','St Kilda Pier',-37.8645,144.9655,'pier',['부두는 2024년 12월에 새로 지었어요','시내에서 트램으로 가요. 무료 구간 밖이라 요금을 내요','해가 지면 바람이 차요. 겉옷을 챙기세요']],
+spen:['세인트킬다 펭귄 보기','부두 끝에서 집으로 돌아오는 작은 펭귄을 만나요','St Kilda Penguin Viewing Experience',-37.8662,144.9612,'stpeng',['무료지만 표가 꼭 필요해요. 매주 화요일 오전 10시(현지)에 다음 주 표가 열려요','해가 지고 30분쯤 뒤와 90분쯤 뒤, 하루 두 번이에요','플래시와 휴대폰 불빛은 켜면 안 돼요']],
+library:['빅토리아 주립도서관','팔각형 돔 아래 초록 스탠드가 켜진 열람실','State Library Victoria',-37.8098,144.9652,'library',['매일 오전 10시부터 오후 6시, 입장은 무료예요','돔 5층과 6층은 지금 닫혀 있어요. 사진 속 높이에서는 못 볼 수 있어요','열람실에서는 조용히 해주세요']],
+hosier:['호시어 레인','벽 전체가 그림인 골목. 갈 때마다 그림이 바뀌어요','Hosier Lane',-37.8166,144.9691,'',['페더레이션 광장 바로 건너편이에요','10분이면 다 볼 수 있어요']],
+ngv:['빅토리아 국립미술관','물이 흐르는 유리벽을 지나 들어가는 무료 미술관','NGV International',-37.8226,144.9690,'ngv',['매일 오전 10시부터 오후 5시, 상설전은 무료예요','특별전은 표를 따로 사요','비 오는 날이나 더운 날 쉬어 가기 좋아요']],
+river:['야라강 산책','사우스뱅크에서 도심 불빛을 보며 마무리해요','Southbank Promenade',-37.8203,144.9650,'river',['플린더스 스트리트역에서 다리만 건너면 돼요','강가 식당은 해 질 무렵에 붐벼요']],
+sky:['멜버른 스카이덱','높은 전망대에서 앉아 쉬며 보는 도시','Melbourne Skydeck',-37.8213,144.9647,'',['엘리베이터로 올라가서 힘들지 않아요','해 지기 30분 전에 가면 낮과 밤을 다 봐요'],['스카이덱 표 보기','1793-melbourne-sky-deck-entry-ticket/']],
+apos:['12사도 바위','바다에 우뚝 선 석회암 기둥들. 이 길의 주인공이에요','Twelve Apostles',-38.6621,143.1051,'gor',['주차장에서 전망대까지 걸어요. 바람이 세니 겉옷을 입으세요','해 질 무렵에는 바위가 주황빛으로 물들어요'],['한국어 투어 보기','223601-korean-guide-melbourne-great-ocean-road-12-apostles-day-tour/']],
+lochard:['로크 아드 협곡','절벽 사이로 숨은 작은 해변','Loch Ard Gorge',-38.6467,143.0700,'lochard',['해변까지는 계단으로 내려가요','투어마다 서는 곳이 달라요. 예약 전에 확인하세요']],
+gibson:['깁슨 스텝스','절벽 아래 해변에서 바위를 올려다봐요','Gibson Steps',-38.6690,143.1130,'',['계단이 많고 젖으면 미끄러워요','파도가 높으면 막힐 수 있어요']],
+road:['그레이트 오션 로드 해안도로','숲과 바다 사이로 굽이굽이 달리는 길','Great Ocean Road Lorne',-38.5407,143.9750,'road',['멜버른에서 투어로 다녀오면 약 12시간이 걸려요','직접 운전한다면 왼쪽 길로 달리는 것에 주의하세요','굽은 길이 많아요. 멀미약을 챙기세요']],
+koala:['야생 코알라 찾기','유칼립투스 나무 위에서 자는 코알라를 만나요','Kennett River Koala Walk',-38.6680,143.8610,'koala',['야생이라 못 보는 날도 있어요','만지거나 먹이를 주면 안 돼요','거의 자고 있으니 천천히 올려다보세요']],
+nobbies:['노비스 해안 산책로','초록 언덕과 바다 사이 나무 산책길','The Nobbies Boardwalk Phillip Island',-38.5176,145.1160,'nobbies',['투어마다 들르는 곳이 달라요. 예약 전에 확인하세요','바람이 세요. 모자가 날아가지 않게 조심하세요']],
+peng:['필립 아일랜드 펭귄 행진','해가 지면 작은 펭귄들이 바다에서 줄지어 올라와요','Penguin Parade Phillip Island',-38.5096,145.1497,'penguin',['기본 자리는 어른 34호주달러예요. 여름과 연휴에는 매진되니 미리 사세요','펭귄이 오기 1시간 전까지 도착하세요','펭귄이 놀라지 않도록 사진은 찍을 수 없어요. 밖에 앉아서 보니 두꺼운 겉옷을 챙기세요'],['필립 아일랜드 투어 보기','95981-phillip-island-tours-from-melbourne/']],
+puff:['퍼핑 빌리','숲속 나무다리를 건너는 빨간 증기기관차','Puffing Billy Railway Belgrave Station',-37.9093,145.3556,'puffing',['벨그레이브에서 레이크사이드 왕복이 어른 66호주달러예요(2027년 3월 31일까지)','출발 1시간 전에 가세요. 30분 전에 접수를 닫아요','산불 위험으로 불을 금지한 날에는 기차가 다니지 않아요'],['기차표만 보기','12260-puffing-billy-steam-train-ticket-melbourne/']],
+sass:['사사프라스 마을','찻집과 작은 가게가 모인 숲속 마을','Sassafras Village',-37.8670,145.3510,'sass',['투어로 가면 기차와 묶어서 들러요','스콘과 차 한 잔으로 쉬어 가기 좋아요']]};
+// 날짜 틀: [장소, 갈 수 있는 체력 단계, 시간대]
+const TT={
+A:['골목 커피와 바다 석양',[['lanes','123','아침'],['library','23','오전'],['qvm','23','점심'],['brighton','23','오후'],['pier','123','해 질 녘'],['spen','3','밤']]],
+B:['정원과 미술관',[['garden','123','오전'],['tram','123','점심'],['ngv','23','오후'],['hosier','3','오후'],['river','23','저녁']]],
+C:['전망대와 도심 산책',[['library','123','오전'],['hosier','23','점심'],['ngv','23','오후'],['sky','123','저녁'],['river','3','밤']]],
+gor:['그레이트 오션 로드',[['road','123','오전'],['koala','23','낮'],['gibson','3','오후'],['apos','123','오후'],['lochard','23','오후']]],
+peng:['숲속 기차와 펭귄',[['puff','23','오전'],['sass','123','낮'],['nobbies','3','오후'],['peng','123','해 질 녘']]]};
+const ON={both:['오션 로드와 펭귄'],gor:['그레이트 오션 로드'],peng:['펭귄 행진']},LN=['','느긋한','적당한','꽉 찬'];
+const A={};let L=[2,2,2],day=0,sel=-1;const full=()=>Object.keys(A).length===5;
+function plan(lv=L){const o=A.o||'both',n=+(A.d||3);let ks;
+if(n===1)ks=[o==='none'?TT.A:o==='both'?TT.gor:TT[o]];
+else if(n===2)ks=o==='both'?[TT.gor,TT.peng]:[TT.A,TT[o]||TT.B];
+else ks=o==='both'?[TT.A,TT.gor,TT.peng]:o==='none'?[TT.A,TT.B,TT.C]:[TT.A,TT[o],TT.B];
+const used=new Set;return ks.map((d,i)=>{const l=lv[i]||2;return{t:d[0],l,s:d[1].filter(s=>s[1].includes(l)&&!used.has(s[0])&&used.add(s[0])).map(s=>({k:s[0],w:s[2]}))}})}
+// 추천 상품
+function prod(){const o=A.o;
+if(o==='both')return{t:'퍼핑 빌리와 펭귄을 하루에',w:'여름엔 펭귄 자리가 빨리 차서 이 날부터 잡으세요. 한국어 가이드 소그룹 투어예요. 그레이트 오션 로드 투어는 코스에서 12사도 바위를 누르면 볼 수 있어요.',c:['아침에 나가 밤에 돌아오는 긴 하루예요','12월부터 2월까지는 펭귄 자리 종류를 예약할 때 골라요','오션 로드 다음 날로 잡으면 이틀 내리 피곤할 수 있어요. 하루 비우면 더 편해요'],u:'206729-korean-guide-melbourne-combo-puffing-billy-phillip-island-tour/'};
+if(o==='gor')return{t:'한국어 가이드와 그레이트 오션 로드',w:'왕복 운전이 길어서 처음이라면 투어가 편해요. 12사도 바위와 야생 코알라를 보러 가요.',c:['약 12시간 일정이고 식사는 따로예요','모이는 시각은 전날 저녁 메시지로 알려줘요','확정된 뒤에 취소하면 수수료가 있어요. 날짜를 정한 다음 예약하세요',...(+A.l===1?['서는 곳이 많아요. 힘들면 버스에서 쉬고 12사도 바위만 내려도 돼요']:[])],u:'223601-korean-guide-melbourne-great-ocean-road-12-apostles-day-tour/'};
+if(o==='peng'&&A.l!=='1')return{t:'퍼핑 빌리와 펭귄을 하루에',w:'아침에 증기기관차, 저녁에 펭귄까지 보는 한국어 가이드 소그룹 투어예요.',c:['아침에 나가 밤에 돌아오는 긴 하루예요','12월부터 2월까지는 펭귄 자리 종류를 예약할 때 골라요','항공편이 늦어 못 가면 환불되지 않아요. 도착한 날은 피하세요'],u:'206729-korean-guide-melbourne-combo-puffing-billy-phillip-island-tour/'};
+if(o==='peng')return{t:'필립 아일랜드 펭귄 투어',w:'밤늦게 끝나서 운전하지 않는 투어가 편해요. 동물을 만나고 펭귄을 봐요.',c:['가이드는 영어나 중국어예요','들르는 곳이 옵션마다 달라요. 펭귄 입장권이 들어 있는지 꼭 확인하세요','호텔에서 태워 가는 옵션도 있어요'],u:P.peng[7][1]};
+return{t:'멜버른 스카이덱 전망대',w:'시내 코스에서 표가 필요한 몇 안 되는 곳이에요. 걷다가 쉬어 가기에도 좋아요.',c:['맑은 날 해 지기 30분 전을 고르세요','흐린 날에는 안 보일 수 있으니 날씨를 보고 사세요'],u:P.sky[7][1]}}
+const SE=['여름은 해가 길어서 오후에 쉬었다가 저녁에 다시 나가기 좋아요. 햇볕이 강하니 모자와 선크림을 챙기세요.','가을은 바람이 잔잔하고 걷기 편해요. 부활절 연휴인 3월 26~29일은 숙소부터 잡으세요.','겨울은 해가 5시 조금 넘어 져요. 펭귄도 일찍 돌아와서 밤늦게까지 기다리지 않아도 돼요.','봄에는 하루에도 날씨가 여러 번 바뀌어요. 얇은 옷을 겹쳐 입고 우산을 챙기세요.'];
+function find(go){const l=5-Object.keys(A).length;if(l){$('rt').textContent=l===5?'다섯 가지를 골라주세요':`${l}개만 더 골라주세요`;$('rb').innerHTML='';bar();return}
+const d=plan(),x=prod(),n=+A.d,o=A.o,im=[...new Set(d.flatMap(q=>q.s.map(s=>P[s.k][5])).filter(Boolean))];
+$('rt').textContent=`${LN[A.l]} ${['','하루','이틀','사흘'][n]} 코스, ${o==='none'?'시내만 편하게':ON[o][0]+'까지'}`;
+const w=n===1&&o!=='none'?`<p class="why warn">${o==='peng'?'펭귄을 보고 오면 밤이 늦어요. 시내까지 보려면 이틀로 늘리는 게 좋아요.':'그레이트 오션 로드는 하루를 다 써요. '+(o==='both'?'펭귄까지 보려면 이틀, 시내까지 보려면 사흘이 필요해요.':'멜버른 시내까지 보려면 이틀이 필요해요.')}</p>`:n===2&&o==='both'?'<p class="why warn">이틀 모두 근교로 나가는 일정이에요. 카페 골목과 바다 석양까지 보려면 사흘을 추천해요.</p>':'';
+$('rb').innerHTML=`<div class="pics">${im.slice(0,3).map(p=>`<img src="../assets/img/melbourne/t-${p}.jpg" alt="">`).join('')}</div>${w}<ul class="dl">${d.map((q,i)=>`<li><b>${i+1}일차</b><span>${q.s.map(s=>P[s.k][0]).join(' → ')}</span></li>`).join('')}</ul><p class="why">${SE[A.s]}</p><button type="button" class="go" id="gm" style="width:100%;margin-bottom:18px">내 루트 지도로 보기</button><div class="pd"><h3>${x.t}</h3><p>${x.w}</p><ul class="chk">${x.c.map(i=>`<li>${i}</li>`).join('')}</ul><div class="two"><a class="btn" href="${KL(x.u)}" target="_blank" rel="noopener sponsored">클룩에서 날짜와 가격 보기</a><button type="button" id="re">다시 고르기</button></div></div>`;
+$('gm').onclick=()=>$('course').scrollIntoView(how);
+$('re').onclick=()=>{for(const k in A)delete A[k];L=[2,2,2];day=0;marks();find();course();stay();save();$('find').scrollIntoView(how)};bar();if(go)$('res').scrollIntoView(how)}
+const marks=()=>all('#find .op').forEach(g=>all('button',g).forEach(b=>b.setAttribute('aria-pressed',A[g.dataset.k]===b.dataset.v)));
+function save(){try{localStorage.melbourne_plan=JSON.stringify({A,L})}catch{}}
+all('#find .op').forEach(g=>all('button',g).forEach(b=>b.onclick=()=>{const was=full(),k=g.dataset.k;A[k]=b.dataset.v;marks();
+if(k==='s'){D.value=['2027-01-13','2027-04-14','2027-07-14','2027-10-20'][b.dataset.v];now()}
+if(k==='l'||k==='d'){L=Array(+(A.d||3)).fill(+(A.l||2));day=0}if(k==='o')day=Math.min(day,L.length-1);
+find(!was&&full());course();stay();save()}));
+// 지도와 날마다 컨디션
+const C0=[-37.8183,144.9671],km=p=>[(p[4]-C0[1])*111.32*Math.cos(C0[0]*Math.PI/180),(p[3]-C0[0])*-111.2];
+const MH=360;function map(q){const N=q.map((s,i)=>({i,p:P[s.k]})).filter(o=>o.p[3]);const pts=N.map(o=>km(o.p)),far=Math.max(...pts.map(p=>Math.hypot(...p)))>20;
+const B=[...pts,[0,0]],x0=Math.min(...B.map(p=>p[0])),x1=Math.max(...B.map(p=>p[0])),y0=Math.min(...B.map(p=>p[1])),y1=Math.max(...B.map(p=>p[1]));
+const s=Math.min(230/Math.max(x1-x0,3),215/Math.max(y1-y0,3)),ox=175-(x0+x1)/2*s,oy=158-(y0+y1)/2*s,X=p=>[ox+p[0]*s,oy+p[1]*s];
+const T=pts.map(X),c=X([0,0]),cs=c[0]<260?1:-1,BX=[...T.map((p,j)=>({x:p[0],y:p[1]+11,w:N[j].p[0].replace(/[ ·]/g,'').length*13+24,h:58})),{x:c[0]+cs*42,y:c[1],w:102,h:28,lock:1}];
+for(let r=0;r<500;r++)for(let a=0;a<BX.length;a++){for(let b=a+1;b<BX.length;b++){const u=BX[a],v=BX[b],dx=v.x-u.x,dy=v.y-u.y,ex=(u.w+v.w)/2-Math.abs(dx),ey=(u.h+v.h)/2-Math.abs(dy);if(ex>0&&ey>0){if(ey/(u.h+v.h)<ex/(u.w+v.w)){const m=(dy<0?-1:1)*ey*.3;u.y-=m;if(!v.lock)v.y+=m}else{const m=(dx<0?-1:1)*ex*.3;u.x-=m;if(!v.lock)v.x+=m}}}const u=BX[a];if(!u.lock){u.x=Math.min(346-u.w/2,Math.max(4+u.w/2,u.x));u.y=Math.min(MH-32,Math.max(34,u.y))}}
+const Q=BX.slice(0,-1).map(o=>[o.x,o.y-11]);
+const span=Math.max(x1-x0,y1-y0),st=[1,2,5,10,25,50,100].find(v=>span/v<4)||100;let rg='';for(let k=1;k<9;k++){const r=k*st*s;if(r>420)break;rg+=`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="none" stroke="#c9cfae" stroke-width="1.2"/>`;const ly=c[1]+r;const yy=ly<350?ly:c[1]-r;if(yy>12&&yy<350)rg+=`<text x="${c[0]}" y="${yy+4}" text-anchor="middle" font-size="11" fill="#5f6844" stroke="#eef0df" stroke-width="4" paint-order="stroke">${k*st}km</text>`}
+const path='M'+(far?[c,...Q]:Q).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+$('mp').innerHTML=`<svg viewBox="0 0 350 360" role="img" aria-label="코스 약도: ${N.map(o=>o.p[0]).join(', ')}">${rg}${Q.length>1||far?`<path d="${path}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="#c4500f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 7"/>`:''}${Q.map((p,j)=>Math.hypot(p[0]-T[j][0],p[1]-T[j][1])>16?`<path d="M${T[j]}L${p}" stroke="#1b2433" stroke-width="1.3"/><circle cx="${T[j][0]}" cy="${T[j][1]}" r="3.5" fill="#1b2433"/>`:'').join('')}<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="#1b2433" stroke="#fff" stroke-width="2"/></svg><span class="lb" style="background:#1b2433;color:#fff;left:${(c[0]+cs*50)/3.5}%;top:${c[1]/3.6}%">플린더스역</span>`+N.map((o,j)=>`<button type="button" class="pin" data-i="${o.i}" style="left:${Q[j][0]/3.5}%;top:${Q[j][1]/3.6}%" aria-label="${o.p[0]}"><i>${o.i+1}</i></button><span class="lb" style="left:${Q[j][0]/3.5}%;top:${(Q[j][1]+26)/3.6}%">${o.p[0]}</span>`).join('')}
+const EAT={y:[['플랫화이트로 시작','에스프레소에 고운 우유를 얹은 이곳의 기본 커피예요. 카페 골목에서 한 잔 하세요.'],['매직을 찾아보세요','진한 에스프레소에 우유를 적게 넣은 멜버른식 커피예요. 메뉴에 없어도 만들어주는 곳이 있어요.'],['원두 한 봉지','마음에 든 카페의 원두를 사 오세요. 볶은 날짜를 보고 고르면 좋아요.']],
+m:[['연하게 주문하기','weak flat white라고 하면 커피를 약하게 넣어줘요. 디카페인도 거의 다 있어요.'],['차이 라테','향신료를 넣은 부드러운 우유 차예요. 카페마다 맛이 달라요.'],['브런치는 든든하게','아보카도 토스트에 수란을 올려 드세요. 커피 없이도 자리에 앉을 수 있어요.']],
+n:[['시장 잼 도넛','퀸 빅토리아 마켓에서 뜨거운 잼 도넛을 사 드세요. 속이 아주 뜨거우니 조심하세요.'],['핫초콜릿이나 차이','커피를 못 마셔도 카페에서 고를 게 많아요.'],['아보카도 토스트','멜버른 브런치의 대표예요. 과일 주스와 함께 드세요.']]};
+function course(){const d=plan();day=Math.min(day,d.length-1);const c=d[day],mx=[...L];mx[day]=3;const more=plan(mx)[day].s.filter(s=>!c.s.some(z=>z.k===s.k)).map(s=>P[s.k][0]);
+$('cs').textContent=full()?'그날 컨디션이 달라지면 아래에서 바꾸세요. 코스가 바로 바뀌어요.':'사흘 동안 시내, 오션 로드, 펭귄까지 보는 기본 코스예요. 위에서 고르면 내 코스로 바뀌어요.';
+$('sg').innerHTML=d.map((q,i)=>`<button type="button" aria-pressed="${i===day}">${i+1}일차</button>`).join('');all('#sg button').forEach((b,i)=>b.onclick=()=>{day=i;sel=-1;course()});
+all('#mo button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.l===c.l);b.onclick=()=>{L[day]=+b.dataset.l;sel=-1;course();if(full())find();save()}});
+$('mt').textContent=`${c.t}, ${c.s.length}곳이에요. `+(c.l===3?'가장 많이 도는 코스예요. 힘들면 언제든 줄이세요.':(c.l===1?'꼭 볼 곳만 남겼어요. ':'')+(more.length?`힘이 남으면 ${more.join(', ')}도 갈 수 있어요.`:''));
+map(c.s);
+$('sl').innerHTML=c.s.map((s,i)=>{const p=P[s.k];return`<li><button type="button" aria-expanded="false"><span class="tn${p[5]?'':' no'}">${p[5]?`<img src="../assets/img/melbourne/t-${p[5]}.jpg" alt="">`:''}<i>${i+1}</i></span><span><em>${s.w}</em><b>${p[0]}</b><span>${p[1]}</span></span></button><div></div></li>`}).join('');
+const B=all('#sl>li>button'),open=i=>{sel=sel===i?-1:i;all('#mp .pin').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));B.forEach((b,j)=>{const on=j===sel,p=P[c.s[j].k],f=PH[p[5]];b.setAttribute('aria-pressed',on);b.setAttribute('aria-expanded',on);
+b.nextElementSibling.innerHTML=on?`<div class="det">${f?`<figure><img src="../assets/img/melbourne/p-${p[5]}.jpg" alt="${p[0]}"><figcaption>${f[0]}<small>${f[1]?`사진 ${f[1]}, ${f[2]}`:'1분여행'}</small></figcaption></figure>`:''}<ul>${p[6].map(x=>`<li>${x}</li>`).join('')}</ul><div class="cn"><span><small>지도나 택시 앱에 넣을 이름이에요</small><strong lang="en">${p[2]}</strong></span><button type="button" class="cc">복사</button></div><div class="two"><a class="btn" href="${MAP(p[2]+' Victoria Australia')}" target="_blank" rel="noopener">구글 지도에서 찾기</a>${p[7]?`<a class="btn go" href="${KL(p[7][1])}" target="_blank" rel="noopener sponsored">${p[7][0]}</a>`:''}</div></div>`:'';
+const cc=b.nextElementSibling.querySelector('.cc');if(cc)cc.onclick=async()=>{try{await navigator.clipboard.writeText(p[2]);cc.textContent='복사했어요'}catch{cc.textContent='길게 눌러 복사'}}})};
+B.forEach((b,i)=>b.onclick=()=>open(i));all('#mp .pin').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+const e=EAT[A.h||'m'][day];$('et').textContent=e[0];$('ep').textContent=e[1]}
+// 사진: 설명, 촬영자, 라이선스, 라이선스 주소, 출처 파일
+const CC=v=>`https://creativecommons.org/licenses/${v}/`,R='영상 속 장면이라 실제 모습과 다를 수 있어요';
+const RA='분위기를 보여주는 AI 이미지예요. 실제 모습과 다를 수 있어요';
+const PH={brighton:[RA],lanes:[RA],qvm:[RA],garden:[RA],pier:[RA],road:[RA],koala:[RA],lochard:[RA],sass:[RA],nobbies:[RA],
+gor:['2019년 10월 아침의 12사도 바위예요','Dietmar Rabich','CC BY-SA 4.0',CC('by-sa/4.0'),'Princetown_(AU),_Port_Campbell_National_Park,_Twelve_Apostles_--_2019_--_1017.jpg'],
+penguin:['2015년 12월, 해변으로 올라오는 펭귄들이에요','Phillipislandtourism','CC BY-SA 4.0',CC('by-sa/4.0'),'Penguin_Parade_3.jpg'],
+stpeng:['2009년 2월 필립 아일랜드에서 찍은 같은 종류의 펭귄이에요','Magnus Kjaergaard','CC BY 3.0',CC('by/3.0'),'Eudyptula_minor_Phillip_Island_2.JPG'],
+puffing:['2009년 7월, 나무다리를 건너는 모습이에요','Andy McLemore','CC BY-SA 2.0',CC('by-sa/2.0'),'Puffing_Billy_(3708462529).jpg'],
+library:['2025년에 위층에서 내려다본 열람실이에요','Bhullargraphic','CC BY-SA 4.0',CC('by-sa/4.0'),'Trobe_Reading_Room_State_Library_of_Victoria_interior.jpg'],
+ngv:['미술관 앞 연못과 분수예요','Travellers travel photobook','CC BY 2.0',CC('by/2.0'),'Melbourne_(6853008530).jpg'],
+river:['2006년 11월 밤의 모습이에요. 지금은 건물이 더 많아요','William','CC BY 2.0',CC('by/2.0'),'Melbourne_night_skyline_from_Southbank_(3589147180).jpg']};
+$('srcs').innerHTML='<li>카페 골목, 마켓, 브라이튼, 세인트킬다 피어, 식물원, 해안도로, 코알라, 로크 아드 협곡, 사사프라스, 노비스, 브런치: 1분여행이 만든 AI 이미지</li>'+Object.entries(PH).filter(f=>f[1][1]).map(([k,f])=>`<li>${Object.values(P).find(p=>p[5]===k)[0]}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f[4])}" target="_blank" rel="noopener">${f[1]}, Wikimedia Commons</a>, <a href="${f[3]}" target="_blank" rel="noopener">${f[2]}</a></li>`).join('')+'<li>모두 크기를 줄이고 잘라서 사용했어요.</li>';
+$('cp').onclick=async()=>{const t='멜버른 '+['','하루','이틀','사흘'][L.length]+' 코스 어때?\n'+plan().map((q,i)=>`${i+1}일차: ${q.s.map(s=>P[s.k][0]).join(' → ')}`).join('\n')+'\n내 컨디션에 맞는 루트 찾기 https://1mintraveler.github.io/world/melbourne.html';
+try{await navigator.clipboard.writeText(t);$('cpm').textContent='복사했어요. 카톡에 붙여넣으세요.'}catch{$('cpm').textContent='자동 복사가 안 됐어요. 아래 글을 길게 눌러 복사하세요.\n\n'+t}};
+// 날짜 카드
+const D=$('date'),today=iso(new Date());D.value=today<D.min?D.min:today>D.max?D.max:today;
+const picks=[['내 날짜',D.value],['야시장 날','2027-01-20'],['4월','2027-04-14'],['7월','2027-07-14']];
+$('qk').innerHTML=picks.map(p=>`<button type="button" data-d="${p[1]}">${p[0]}</button>`).join('');
+const HO=[['2026-12-25','2026-12-26','크리스마스 연휴'],['2027-01-01','2027-01-01','새해 첫날'],['2027-01-26','2027-01-26','호주의 날'],['2027-03-26','2027-03-29','부활절 연휴'],['2027-04-25','2027-04-25','안작 데이'],['2027-11-02','2027-11-02','멜버른컵 경마일'],['2027-12-25','2027-12-26','크리스마스 연휴']];
+const DST=s=>s<'2027-04-04'||s>='2027-10-03',hm=m=>{m=Math.round(m/5)*5;const h=Math.floor(m/60);return`오후 ${h>12?h-12:h}시${m%60?` ${m%60}분`:''}`};
+// 멜버른 일몰(현지 시각, 분)
+function sunset(s){const[y,m,d]=s.split('-').map(Number),n=(Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5,r=Math.PI/180,b=2*Math.PI*(n-81)/365,eq=9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b),de=23.45*r*Math.sin(b),la=-37.82*r,h=Math.acos((Math.sin(-.833*r)-Math.sin(la)*Math.sin(de))/(Math.cos(la)*Math.cos(de)))/r;return 720-4*(144.96-150)-eq+4*h+(DST(s)?60:0)}
+const PT=['8시 45분','8시 30분','8시','','5시 30분','5시 15분','5시 45분','6시','6시 15분','','8시 15분','8시 30분'];
+function now(){const s=D.value;if(!s||s<D.min||s>D.max){$('nh').textContent='2027년 12월 31일 안에서 골라주세요';$('nl').innerHTML='';return}
+const[y,m,d]=s.split('-').map(Number),w=new Date(y,m-1,d).getDay(),md=s.slice(5),X=[],ho=HO.find(h=>s>=h[0]&&s<=h[1]),ss=sunset(s);
+$('nh').textContent=`${kd(s)} ${'일월화수목금토'[w]}요일${ho?`, ${ho[2]}예요`:''}`;
+if(ho)X.push(['쉬는 날',(['12-25','12-26','01-01'].includes(md)||s==='2027-03-26'?'주립도서관이 <b>문을 닫아요</b>. ':'')+'시장과 가게는 문을 닫거나 일찍 닫을 수 있어요. 가기 전에 확인하세요']);
+const nm=w===3&&s>='2027-01-06'&&s<='2027-02-24';
+X.push(['퀸 빅토리아 마켓',nm?'낮에는 쉬지만 <b>여름 야시장</b>이 오후 5시부터 10시까지 열려요. 입장은 무료예요':md==='12-25'||md==='12-26'?'크리스마스 연휴라 <b>쉬어요</b>':w===1||w===3?'<b>쉬는 날</b>이에요. 그날은 도서관이나 미술관을 먼저 넣으세요':w===0?'<b>오전 9시~오후 4시</b>에 열어요':'<b>오전 6시</b>에 열어요. 오후 3시 전에 다녀오세요']);
+X.push(['해 지는 시각',`<b>${hm(ss)}쯤</b>이에요. 40분 전에 세인트킬다 피어에 가면 좋아요`]);
+const pt=m===4?(DST(s)?'7시':'6시'):m===10?(DST(s)?'7시 45분':'6시 45분'):PT[m-1];X.push(['필립 아일랜드',`펭귄이 <b>오후 ${pt}쯤</b> 올라와요. 1시간 전까지 도착하세요`]);
+const mon=shift(s,-((w+6)%7)),tu=shift(mon,-6);X.push(['세인트킬다 펭귄',tu<today?'무료 표가 이미 열렸어요. <b>남은 자리</b>를 바로 확인하세요':`무료 표는 <b>${kd(tu)} 오전 ${DST(tu)?8:9}시</b>(한국 시간)쯤 열려요`]);
+X.push(['왕립 식물원',`오전 7시 30분부터 <b>${md>='10-01'||md<='03-30'?'저녁 7시 30분':'오후 5시 30분'}</b>까지예요${m>=6&&m<=8?'. 겨울밤 행사가 있으면 더 일찍 닫아요':''}`]);
+X.push(['교통비',s<'2027-01-01'?'반값 요금 기간이라 평일 하루 최대 <b>5.70호주달러</b>예요':w>0&&w<6?'반값 요금이 끝나서 평일 하루 최대 <b>11.40호주달러</b>예요. 도심 트램은 무료예요':'반값 요금은 2026년에 끝났어요. 도심 트램은 계속 <b>무료</b>예요']);
+X.push(['인천 직항',s<='2027-03-14'?([0,3,5].includes(w)?'대한항공 직항이 <b>뜨는 요일</b>이에요. 오전 8시 인천 출발이에요':'대한항공 직항은 <b>수·금·일</b>에 떠요'):'대한항공 계절 직항은 3월 14일까지예요. <b>그 뒤 일정</b>은 항공사에서 확인하세요']);
+$('nl').innerHTML=X.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('');all('#qk button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.d===s))}
+D.onchange=now;all('#qk button').forEach(b=>b.onclick=()=>{D.value=b.dataset.d;now()});
+// 꿀팁
+const tips=[
+['예매','화요일','세인트킬다 펭귄은 무료예요',['매주 화요일 현지 오전 10시에 다음 주 표가 열려요','한국 시간으로는 오전 8시, 4월부터 9월까지는 오전 9시예요','표 없이는 펭귄 보는 곳에 못 들어가요']],
+['예매','34달러','필립 아일랜드는 자리부터 잡으세요',['기본 자리가 어른 34호주달러예요','여름과 연휴에는 매진되는 날이 많아요','여름에는 밤 9시 가까이 돼야 펭귄이 와서 돌아오면 자정쯤이에요']],
+['볼거리','월·수','퀸 빅토리아 마켓이 쉬는 날이에요',['월요일과 수요일 낮에는 문을 닫아요','1월 6일부터 2월 24일까지 수요일 저녁에는 야시장이 열려요','야시장은 오후 5시부터 10시까지, 입장은 무료예요']],
+['볼거리','12시간','그레이트 오션 로드는 하루를 비우세요',['투어로 가도 약 12시간이 걸려요','전날 밤늦게까지 걷는 일정은 피하세요','멀미가 있으면 약을 미리 챙기세요. 굽은 길이 많아요']],
+['볼거리','66달러','퍼핑 빌리는 1시간 먼저 가세요',['레이크사이드 왕복이 어른 66호주달러예요','출발 30분 전에 접수를 닫아요','불을 금지한 날에는 모든 기차가 쉬어요. 여름에는 아침에 확인하세요']],
+['교통','0원','도심 트램은 공짜예요',['무료 구간 안에서만 타면 카드를 찍지 않아요','35번 시티 서클은 도심을 한 바퀴 돌아요','세인트킬다와 식물원은 무료 구간 밖이에요']],
+['교통','11.40','1월부터 요금이 두 배예요',['2026년 말까지는 반값이라 평일 최대 5.70호주달러예요','2027년 1월 1일부터 11.40호주달러로 돌아가요','하루 최대 금액이 있어서 많이 타도 더 내지 않아요']],
+['먹기','오전','커피는 아침에 마시세요',['오후 3~4시면 문을 닫는 카페가 많아요','플랫화이트가 가장 무난한 첫 잔이에요','브런치는 점심까지 하는 곳이 많아요']],
+['가는 법','20달러','떠나기 전에 ETA를 받으세요',['무비자가 아니에요. AustralianETA 앱으로 신청해요','수수료는 20호주달러, 한 번에 최대 3개월 머물 수 있어요','검색에 나오는 대행 사이트는 돈을 더 받아요']],
+['가는 법','수·금·일','겨울에는 직항이 있어요',['대한항공이 2027년 3월 14일까지 주 3회 떠요','오전 8시에 인천을 떠나 현지 저녁 8시 30분에 도착해요','약 10시간 30분이 걸려요']],
+['가는 법','신고','음식과 약은 꼭 신고하세요',['호주는 입국할 때 음식 검사가 엄격해요','라면, 과자, 한약도 입국 카드에 적으세요','신고하지 않으면 벌금을 낼 수 있어요']]];
+const cats=['전체','예매','볼거리','교통','먹기','가는 법'];
+$('cat').innerHTML=cats.map(c=>`<button type="button">${c}</button>`).join('');
+function tip(c){$('car').innerHTML=tips.filter(t=>c==='전체'||t[0]===c).map(t=>`<article><span class="big">${t[1]}</span><h3 style="font-size:22px">${t[2]}</h3><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');$('car').scrollLeft=0;all('#cat button').forEach((b,i)=>b.setAttribute('aria-pressed',cats[i]===c))}
+all('#cat button').forEach((b,i)=>b.onclick=()=>tip(cats[i]));tip('전체');
+const step=n=>$('car').scrollBy({left:n*(all('#car article')[0].offsetWidth+12),behavior:still?'auto':'smooth'});$('pv').onclick=()=>step(-1);$('nt').onclick=()=>step(1);
+$('car').onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}};
+// 숙소
+const HT=[['1','역 바로 앞, 덜 걷는 곳','더블트리 바이 힐튼 멜버른 플린더스 스트리트','플린더스 스트리트역과 카페 골목이 바로 옆이라 언제든 들어와 쉴 수 있어요.','doubletree-by-hilton-hotel-melbourne-flinders-street/hotel/melbourne-au.html'],['2','어디든 걸어가는 도심','더 빅토리아 호텔 멜버른','리틀 콜린스 스트리트에 있어 쇼핑 거리와 차이나타운, 역까지 걸어가요.','the-victoria-hotel/hotel/melbourne-au.html'],['3','밤까지 노는 사람에게','더 랭햄 멜버른','야라강 산책길 옆이라 야경을 보고 바로 들어올 수 있어요.','the-langham-hotel/hotel/melbourne-au.html']];
+function stay(){$('hts').innerHTML=HT.map(h=>`<div class="ht${A.l===h[0]?' on':''}"><em>${A.l===h[0]?'내 체력에 맞는 숙소예요':h[1]}</em><h3>${h[2]}</h3><p>${h[3]}</p><a class="btn" href="${AG(h[4])}" target="_blank" rel="noopener sponsored">아고다에서 보기</a></div>`).join('')+`<a class="btn" href="${AG('city/melbourne-au.html')}" target="_blank" rel="noopener sponsored">멜버른 숙소 전체 보기</a>`}
+// 준비물
+const pack=[['여권과 ETA','앱에서 승인된 화면을 저장해두세요'],['바람막이나 얇은 패딩','여름에도 해 진 바닷가는 추워요'],['모자와 선크림','호주 햇볕은 한국보다 훨씬 강해요'],['호주용 플러그','콘센트 모양이 한국과 달라요'],['교통카드','공항이나 역에서 마이키 카드를 사세요'],['편한 신발','돌길과 모래사장을 걸어요'],['가방 속 음식 확인','과일과 고기는 가져가지 마세요']];
+let K={};try{K=JSON.parse(localStorage.melbourne_pack||'{}')||{}}catch{}
+$('pl').innerHTML=pack.map((p,i)=>`<label><input type="checkbox" id="pk${i}" ${K[i]?'checked':''}><span><b>${p[0]}</b><small>${p[1]}</small></span></label>`).join('');
+function packed(){const n=pack.filter((_,i)=>K[i]).length;$('pt').textContent=n===pack.length?'준비 끝, 떠나도 좋아요':n?`${pack.length}개 중 ${n}개 챙겼어요`:'가방 싸기 전에 체크'}
+pack.forEach((_,i)=>$('pk'+i).onchange=e=>{K[i]=e.target.checked;try{localStorage.melbourne_pack=JSON.stringify(K)}catch{}packed()});packed();
+// 아래에 붙는 버튼: 다 고른 뒤, 코스를 지나쳤을 때만
+let past=false;function bar(){$('fix').style.visibility=full()&&past?'visible':'hidden'}
+new IntersectionObserver(e=>{past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;bar()}).observe($('course'));
+new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(cv);
+try{const s=JSON.parse(localStorage.melbourne_plan||'null');if(s&&s.A&&Array.isArray(s.L)&&s.L.length===+(s.A.d||2)){Object.assign(A,s.A);L=s.L}}catch{}
+marks();now();find();course();stay();size();
+}
+</script>
+</body>
+</html>
