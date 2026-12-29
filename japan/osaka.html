@@ -19,11 +19,77 @@
 
 <main class="wrap">
   <a class="back" href="../series/japan.html">← 일본 목록</a>
-  <section class="hero" style="padding-top:20px">
+  <section class="hero" style="padding:14px 0 0">
     <span class="pill">일본 · 오사카</span>
-    <h1>영상 속 오사카,<br>하루면 다 만나요</h1>
-    <p class="lead">아침 해자에 비친 오사카성에서 시작해 신세카이 골목과 츠텐카쿠를 지나, 밤의 도톤보리에서 끝나는 코스예요. 영상 순서 그대로 돌 수 있게 가는 법과 요금을 정리했어요.</p>
+    <h1>세 번 누르면 나오는<br>내 오사카</h1>
   </section>
+  <!--PICK-->
+  <style>
+  .p3{background:#fff;border:2.5px solid var(--orange);border-radius:20px;padding:20px;margin:18px 0 26px;word-break:keep-all;scroll-margin-top:125px}
+  .p3 [hidden]{display:none!important}
+  .p3 .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}.p3 .bar i{height:6px;border-radius:6px;background:var(--line)}.p3 .bar i.on{background:var(--orange)}
+  .p3 h2{margin:0 0 12px;font-size:21px;line-height:1.35;outline:none}
+  .p3 .op{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .p3 .op.c3{grid-template-columns:repeat(3,1fr)}
+  .p3 button{font:700 16px/1.35 'Noto Sans KR',system-ui,sans-serif;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:14px;min-height:62px;padding:10px 8px;cursor:pointer}
+  .p3 button:active{background:var(--soft);border-color:var(--orange)}.p3 button:focus-visible,.p3 a:focus-visible{outline:3px solid #2f6fd0;outline-offset:2px}
+  .p3 button small{display:block;font-weight:500;font-size:13px;color:#62646c}
+  .p3 .bk{min-height:44px;border:0;background:none;padding:6px 0;margin-top:8px;font-size:14px;color:#a8430b}
+  .p3 .im{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0 0 4px}.p3 .cr{font-size:12px;color:#62646c;margin-bottom:12px}
+  .p3 .kk{color:#a8430b;font-weight:700;font-size:14px}
+  .p3 ol{list-style:none;margin:14px 0}.p3 ol li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.p3 ol b{color:#a8430b;font-size:15px}.p3 ol small{display:block;color:#62646c;font-size:14px}
+  .p3 .wy{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:12px}
+  .p3 .ac{display:grid;grid-template-columns:1fr 1fr;gap:8px}.p3 .ac>*{display:grid;place-items:center;text-align:center;min-height:50px;margin:0;border-radius:14px;font-size:15px;font-weight:700;padding:8px}.p3 .ac .w{grid-column:1/-1;background:#c4500f;color:#fff}.p3 .ac a:not(.w){border:1.5px solid var(--line)}
+  </style>
+  <section class="p3" id="pick">
+    <div class="bar" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div id="p3b" aria-live="polite"><h2>누구랑 가요?</h2></div>
+  </section>
+  <script>
+  {
+  const box=document.getElementById('pick'),B=document.getElementById('p3b'),dots=box.querySelectorAll('.bar i');
+  const Q=[['누구랑 가요?',[['친구나 혼자',''],['연인과',''],['부모님과',''],['아이와','']]],
+  ['뭐가 제일 기대돼요?',[['먹는 재미','골목 먹방'],['반짝이는 밤','네온과 야경'],['옛 풍경','성과 골목 산책'],['신나는 체험','테마파크, 수족관']]],
+  ['하루를 어떻게 보낼까요?',[['느긋하게','조금만'],['적당히','보통'],['꽉 채워서','밤까지']]]];
+  const M=new Date().getMonth()+1,lit=M>=11;
+  // 이름, 한 줄, 지도 검색어, 입장료(엔, -1이면 날마다 다름), 주유패스 포함, 클룩 검색어, 사진, 사진 출처
+  const P={
+  castle:['오사카성','해자에 비친 성을 보고 천수각까지. 12월 28일~1월 1일은 천수각이 쉬어요','大阪城天守閣',1200,1,'오사카성','castle6','Hironoyama, CC BY-SA 4.0'],
+  kuro:['구로몬 시장','가리비 꼬치와 회를 가게 앞에서 바로','黒門市場',0,0,'','kuromon0','kcomiida, CC BY-SA 3.0'],
+  shin:['신세카이 골목','쿠시카쓰와 타코야키를 조금씩 나눠 먹어요','ジャンジャン横丁',0,0,'','shinsekai1','Sakai Yayoi, 퍼블릭 도메인'],
+  tower:['츠텐카쿠 전망대','노을을 보고 내려와 불 켜진 거리를 걸어요','通天閣',1500,1,'츠텐카쿠','shinsekai1','Sakai Yayoi, 퍼블릭 도메인'],
+  sky:['우메다 공중정원','해 지기 30분 전에 올라가면 노을과 야경을 다 봐요','梅田スカイビル 空中庭園展望台',2000,0,'우메다 스카이빌딩','sky4','加茂川の民, 퍼블릭 도메인'],
+  boat:['도톤보리 리버크루즈','20분 동안 네온 사이를 지나요. 배표부터 먼저 사 두세요','とんぼりリバークルーズ',2000,1,'도톤보리 리버크루즈','usj1','Tokumeigakarinoaoshima, 퍼블릭 도메인'],
+  eat:['도톤보리 저녁','철판 앞에 앉아 갓 구운 오코노미야키를 먹어요','道頓堀 お好み焼き',0,0,'','okonomiyaki3','Ocdp, 퍼블릭 도메인'],
+  hozen:['호젠지 요코초','등불 켜진 돌길 골목을 천천히 걸어요','法善寺横丁',0,0,'','hozenji2','warabi hatogaya, CC BY 3.0'],
+  mido:lit?['미도스지 일루미네이션','신사이바시까지 빛의 거리를 걸어요. 12월 31일까지예요','御堂筋 心斎橋',0,0,'','midosuji0','Mr.ちゅらさん, CC BY 4.0']:['도톤보리 강변 산책','네온이 비치는 물가를 걸으며 마무리해요','とんぼりリバーウォーク',0,0,'','dotonbori2','Sakai Yayoi, 퍼블릭 도메인'],
+  usj:['유니버설 스튜디오 재팬','아침 일찍 들어가 하루를 다 써요. 날짜별로 값이 다르니 미리 사세요','ユニバーサル・スタジオ・ジャパン',-1,0,'유니버설 스튜디오 재팬','',''],
+  kaiyu:['가이유칸 수족관','고래상어가 있는 큰 수족관. 비 오는 날에도 좋아요. 쉬는 날을 확인하세요','海遊館',-1,0,'가이유칸','','']};
+  function plan(w,t){ // [장소, 최소 일정 단계, 시간]
+  const c=w===1,o=w===2,k=w===3;
+  if(t===0)return['shin',[['kuro',0,'점심'],['shin',0,'오후'],['tower',2,'해 질 녘'],['eat',0,'저녁'],[k?'boat':'hozen',1,'밤']]];
+  if(t===1)return['boat',[['castle',2,'오전'],['shin',1,'오후'],[c?'sky':'tower',0,'해 질 녘'],['boat',0,'저녁'],['mido',k||o?2:1,'밤']]];
+  if(t===2)return['castle',[['castle',0,'오전'],['kuro',1,'점심'],['hozen',o?0:1,'오후'],[c||o?'sky':'tower',o?2:0,'해 질 녘'],['boat',2,'저녁']]];
+  return o||k?['kaiyu',[['kaiyu',0,'오전'],['shin',1,'점심'],['tower',2,'오후'],['boat',0,'저녁']]]:['usj',[['usj',0,'아침부터'],['eat',1,'저녁'],['boat',2,'밤'],['mido',2,'밤']]]}
+  const WHY=[()=>'여러 가지를 조금씩 맛보고 돌아다니기 좋은 순서예요.',h=>h('boat')?'저녁 배 시간부터 정하고 나머지를 맞추세요.':'붐비는 낮보다 해 질 무렵부터가 더 분위기 있어요.',h=>'한 곳을 보면 한 번은 앉아 쉬세요.'+(h('castle')?' 성은 천수각에 안 올라가고 해자 산책만 해도 충분해요.':''),h=>'중간에 쉬는 시간을 한 번 넣으세요.'+(h('castle')?' 천수각은 중학생까지 무료예요.':'')+(h('boat')?' 리버크루즈는 초등학생 500엔이에요.':'')];
+  const KL=q=>'https://affiliate.klook.com/redirect?aid=146303&aff_adid=1615100&k_site='+encodeURIComponent('https://www.klook.com/ko/search/result/?query='+encodeURIComponent(q));
+  const MAP=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+  let a=[];
+  function draw(move){const n=a.length;dots.forEach((d,i)=>d.className=i<=Math.min(n,2)?'on':'');
+  if(n<3){B.innerHTML=`<h2 tabindex="-1">${Q[n][0]}</h2><div class="op${Q[n][1].length===3?' c3':''}">${Q[n][1].map((x,i)=>`<button type="button" data-i="${i}">${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</button>`).join('')}</div>${n?'<button type="button" class="bk">← 이전 질문</button>':''}`}
+  else{const[w,t,l]=a,[m,all]=plan(w,t),r=all.filter(x=>x[1]<=l),p=P[m],vary=r.some(x=>P[x[0]][3]<0),sum=r.reduce((s,x)=>s+Math.max(0,P[x[0]][3]),0),ps=r.reduce((s,x)=>s+(P[x[0]][4]?P[x[0]][3]:0),0);
+  const fee=(sum?`${vary?P[m][0]+' 표를 빼고 ':''}입장료는 어른 한 명 ${sum.toLocaleString()}엔이에요.`:vary?'':'입장료가 드는 곳이 없어요.')+(ps>3500?' 주유패스 1일권(3,500엔)이 더 싸요.':ps===3500?' 주유패스 1일권과 값이 같은데, 패스는 지하철까지 무료예요.':ps>=3000?' 천수각과 리버크루즈는 주유패스(3,500엔)에 들어 있으니 지하철을 많이 탄다면 따져보세요.':'');
+  B.innerHTML=`<p class="kk">${a.map((v,i)=>Q[i][1][v][0]).join(' · ')}</p><h2 tabindex="-1">추천 1순위는<br>${p[0]}</h2>${p[6]?`<img class="im" src="../assets/img/osaka/p_${p[6]}.jpg" width="640" height="480" alt="${p[0]}"><p class="cr">사진 ${p[7]}</p>`:''}<ol>${r.map(x=>`<li><b>${x[2]}</b><span><strong>${P[x[0]][0]}</strong><small>${P[x[0]][1]}</small></span></li>`).join('')}</ol><div class="wy">${WHY[w](k=>r.some(x=>x[0]===k))}${fee?'<br>'+fee:''}</div><div class="ac">${p[5]?`<a class="w" href="${KL(p[5])}" target="_blank" rel="sponsored nofollow noopener">클룩에서 ${p[0]} 표 보기</a>`:`<a class="w" href="${MAP(p[2])}" target="_blank" rel="noopener">구글 지도에서 ${p[0]} 보기</a>`}<button type="button" class="sh">친구에게 보내기</button><button type="button" class="re">다시 고르기</button></div>`}
+  if(move){B.querySelector('h2').focus({preventScroll:true});if(box.getBoundingClientRect().top<110||n===3)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+  B.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i)a.push(+b.dataset.i);else if(b.classList.contains('bk'))a.pop();else if(b.classList.contains('re'))a=[];
+  else{const u=location.origin+location.pathname+'?p='+a.join('');try{if(navigator.share)await navigator.share({title:'내 오사카 코스 | 1분여행',url:u});else{await navigator.clipboard.writeText(u);b.textContent='주소를 복사했어요'}}catch(x){if(x.name!=='AbortError')prompt('이 주소를 복사하세요',u)}return}
+  draw(1)};
+  const s=new URLSearchParams(location.search).get('p');if(/^[0-3][0-3][0-2]$/.test(s||''))a=[...s].map(Number);
+  draw()}
+  </script>
+  <!--/PICK-->
+  <p class="lead" style="margin:0 0 18px">아래에는 영상 순서 그대로 도는 하루 코스와 가는 법, 요금을 정리했어요.</p>
   <div class="box" style="font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(14px,4vw,17px);line-height:1.9;text-align:center;word-break:keep-all;padding:22px 12px">여행은, 멀리 가는 게 아니다.<br>낯선 거리에서, 낯선 나를 만나는 일이다.<br>김 너머에서 웃는 사람들, 밤 강에 비치는 빛.<br>그 모든 것이, 돌아갈 자리를 조금 바꿔놓는다.<br>그래서 사람은, 또 여행을 떠난다.</div>
 
   <h2>한눈에 보기</h2>
