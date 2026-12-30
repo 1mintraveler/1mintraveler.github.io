@@ -37,8 +37,8 @@
   .p3 .bk{min-height:44px;border:0;background:none;padding:6px 0;margin-top:8px;font-size:14px;color:#a8430b}
   .p3 .im{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0 0 4px}.p3 .cr{font-size:12px;color:#62646c;margin-bottom:12px}
   .p3 .kk{color:#a8430b;font-weight:700;font-size:14px}
-  .p3 ol{list-style:none;margin:14px 0}.p3 ol li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.p3 ol b{color:#a8430b;font-size:15px}.p3 ol small{display:block;color:#62646c;font-size:14px}
-  .p3 ol .nt{margin-top:4px;color:var(--navy)}.p3 ol .kb{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:6px 14px;border-radius:12px;background:var(--soft);border:1.5px solid var(--orange);color:#8a3305;font-weight:700;font-size:14px;line-height:1.3}
+  .p3 ol{list-style:none;margin:14px 0}.p3 ol li{padding:14px 0;border-top:1px solid var(--line)}.p3 ol .hd{display:grid;grid-template-columns:1fr 104px;gap:12px;align-items:start}.p3 ol .hd img{display:block;width:104px;height:78px;object-fit:cover;border-radius:12px}.p3 ol b{display:block;color:#a8430b;font-size:14px;line-height:1.4}.p3 ol strong{display:block;font-size:17px;line-height:1.4}.p3 ol small{display:block;color:#62646c;font-size:14px}
+  .p3 ol .nt{margin-top:8px;color:var(--navy)}.p3 ol .kb{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:6px 14px;border-radius:12px;background:var(--soft);border:1.5px solid var(--orange);color:#8a3305;font-weight:700;font-size:14px;line-height:1.3}
   .p3 .wy{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:12px}
   .p3 .ac{display:grid;grid-template-columns:1fr 1fr;gap:8px}.p3 .ac>*{display:grid;place-items:center;text-align:center;min-height:50px;margin:0;border-radius:14px;font-size:15px;font-weight:700;padding:8px}.p3 .ac .w{grid-column:1/-1;background:#c4500f;color:#fff}.p3 .ac .w.v{background:var(--navy)}
   </style>
@@ -64,8 +64,10 @@
   eat:['도톤보리 저녁','철판 앞에 앉아 갓 구운 오코노미야키를 먹어요','道頓堀 お好み焼き',0,0,'','okonomiyaki3','Ocdp, 퍼블릭 도메인'],
   hozen:['호젠지 요코초','등불 켜진 돌길 골목을 천천히 걸어요','法善寺横丁',0,0,'','hozenji2','warabi hatogaya, CC BY 3.0'],
   mido:lit?['미도스지 일루미네이션','신사이바시까지 빛의 거리를 걸어요. 12월 31일까지예요','御堂筋 心斎橋',0,0,'','midosuji0','Mr.ちゅらさん, CC BY 4.0']:['도톤보리 강변 산책','네온이 비치는 물가를 걸으며 마무리해요','とんぼりリバーウォーク',0,0,'','dotonbori2','Sakai Yayoi, 퍼블릭 도메인'],
-  usj:['유니버설 스튜디오 재팬','아침 일찍 들어가 하루를 다 써요. 날짜별로 값이 다르니 미리 사세요','ユニバーサル・スタジオ・ジャパン',-1,0,'유니버설 스튜디오 재팬','',''],
-  kaiyu:['가이유칸 수족관','고래상어가 있는 큰 수족관. 비 오는 날에도 좋아요. 쉬는 날을 확인하세요','海遊館',-1,0,'가이유칸','','']};
+  usj:['유니버설 스튜디오 재팬','아침 일찍 들어가 하루를 다 써요. 날짜별로 값이 다르니 미리 사세요','ユニバーサル・スタジオ・ジャパン',-1,0,'유니버설 스튜디오 재팬','park.svg','1분여행이 그린 그림'],
+  kaiyu:['가이유칸 수족관','고래상어가 있는 큰 수족관. 비 오는 날에도 좋아요. 쉬는 날을 확인하세요','海遊館',-1,0,'가이유칸','kaiyu.svg','1분여행이 그린 그림']};
+  // 코스 옆 작은 사진 (없으면 위 사진을 써요)
+  const T={shin:'kushikatsu3',tower:'tower'},src=(f,k)=>'../assets/img/osaka/'+(f.endsWith('.svg')?f:k+f+'.jpg');
   function plan(w,t){ // [장소, 최소 일정 단계, 시간]
   const c=w===1,o=w===2,k=w===3;
   if(t===0)return['shin',[['kuro',0,'점심'],['shin',0,'오후'],['tower',2,'해 질 녘'],['eat',0,'저녁'],[k?'boat':'hozen',1,'밤']]];
@@ -92,7 +94,7 @@
   if(n<3){B.innerHTML=`<h2 tabindex="-1">${Q[n][0]}</h2><div class="op${Q[n][1].length===3?' c3':''}">${Q[n][1].map((x,i)=>`<button type="button" data-i="${i}">${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</button>`).join('')}</div>${n?'<button type="button" class="bk">← 이전 질문</button>':''}`}
   else{const[w,t,l]=a,[m,all]=plan(w,t),r=all.filter(x=>x[1]<=l),p=P[m],vary=r.some(x=>P[x[0]][3]<0),sum=r.reduce((s,x)=>s+Math.max(0,P[x[0]][3]),0),ps=r.reduce((s,x)=>s+(P[x[0]][4]?P[x[0]][3]:0),0);
   const fee=(sum?`${vary?P[m][0]+' 표를 빼고 ':''}입장료는 어른 한 명 ${sum.toLocaleString()}엔이에요.`:vary?'':'입장료가 드는 곳이 없어요. 투어나 체험은 마음에 드는 것 하나만 골라도 충분해요.')+(ps>3500?' 주유패스 1일권(3,500엔)이 더 싸요.':ps===3500?' 주유패스 1일권과 값이 같은데, 패스는 지하철까지 무료예요.':ps>=3000?' 천수각과 리버크루즈는 주유패스(3,500엔)에 들어 있으니 지하철을 많이 탄다면 따져보세요.':'');
-  B.innerHTML=`<p class="kk">${a.map((v,i)=>Q[i][1][v][0]).join(' · ')}</p><h2 tabindex="-1">추천 1순위는<br>${p[0]}</h2>${p[6]?`<img class="im" src="../assets/img/osaka/p_${p[6]}.jpg" width="640" height="480" alt="${p[0]}"><p class="cr">사진 ${p[7]}</p>`:''}<ol>${r.map(x=>`<li><b>${x[2]}</b><span><strong>${P[x[0]][0]}</strong><small>${P[x[0]][1]}</small>${K[x[0]]?(K[x[0]][2]?`<small class="nt">${K[x[0]][2]}</small>`:'')+KB(x[0],'kb','클룩 '+K[x[0]][0]):''}</span></li>`).join('')}</ol><div class="wy">${WHY[w](k=>r.some(x=>x[0]===k))}${fee?'<br>'+fee:''}</div><div class="ac">${KB(m,'w','클룩에서 '+K[m][0])}${ps>=3500?KB('pass','w v'):''}<button type="button" class="sh">친구에게 보내기</button><button type="button" class="re">다시 고르기</button></div>`}
+  B.innerHTML=`<p class="kk">${a.map((v,i)=>Q[i][1][v][0]).join(' · ')}</p><h2 tabindex="-1">추천 1순위는<br>${p[0]}</h2>${p[6]?`<img class="im" src="${src(p[6],'p_')}" width="640" height="480" alt="${p[0]}"><p class="cr">${p[6].endsWith('.svg')?'':'사진 '}${p[7]}</p>`:''}<ol>${r.map(x=>{const q=P[x[0]],k=K[x[0]];return`<li><div class="hd"><div><b>${x[2]}</b><strong>${q[0]}</strong><small>${q[1]}</small></div><img src="${src(T[x[0]]||q[6],'t_')}" width="104" height="78" alt=""></div>${k?(k[2]?`<small class="nt">${k[2]}</small>`:'')+KB(x[0],'kb','클룩 '+k[0]):''}</li>`}).join('')}</ol><div class="wy">${WHY[w](k=>r.some(x=>x[0]===k))}${fee?'<br>'+fee:''}</div><div class="ac">${KB(m,'w','클룩에서 '+K[m][0])}${ps>=3500?KB('pass','w v'):''}<button type="button" class="sh">친구에게 보내기</button><button type="button" class="re">다시 고르기</button></div>`}
   if(move){B.querySelector('h2').focus({preventScroll:true});if(box.getBoundingClientRect().top<110||n===3)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
   B.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.i)a.push(+b.dataset.i);else if(b.classList.contains('bk'))a.pop();else if(b.classList.contains('re'))a=[];
