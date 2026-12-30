@@ -284,6 +284,7 @@ def lastmod(url, default):
 base = "https://1mintraveler.github.io/"
 urls = [(base, today)] + [(f"{base}{d(e)}/{e['slug']}.html", lastmod(f"{base}{d(e)}/{e['slug']}.html", today)) for e in sorted(live, key=lambda e: e["release_at"])]
 urls += [(f"{base}series/{k}.html", lastmod(f"{base}series/{k}.html", today)) for k in order]
+if os.path.exists("japan/flight.html"): urls.append((f"{base}japan/flight.html", lastmod(f"{base}japan/flight.html", today)))  # 항공권 날짜 찾기 (편이 아니라 도구 페이지)
 urls.append((f"{base}privacy.html", lastmod(f"{base}privacy.html", today)))
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc><lastmod>{d_}</lastmod></url>\n" for u, d_ in urls) + "</urlset>\n"
 open("sitemap.xml", "w").write(sm)
