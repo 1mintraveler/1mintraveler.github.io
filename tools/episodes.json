@@ -299,5 +299,22 @@
       35.03,
       135.77
     ]
+  },
+  {
+    "slug": "fukuoka",
+    "name": "후쿠오카",
+    "series": "top10",
+    "group": "japan",
+    "region": "kyushu",
+    "dir": "japan",
+    "release_at": "2099-01-01T00:00:00Z",
+    "feature": "후쿠오카 근교 2박 3일 · 시내엔 안 갑니다",
+    "sub": "이토시마 바다 → 유후인 온천 → 아소 화산 · 겨울 렌터카 코스",
+    "tag": "바다에서 화산까지 달리는 겨울",
+    "title_on_cover": true,
+    "ll": [
+      33.59,
+      130.4
+    ]
   }
 ]
