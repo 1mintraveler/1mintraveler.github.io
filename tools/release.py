@@ -251,7 +251,7 @@ def route_block(slug):
     legend = "".join(f'<span><i style="border-color:{LEG[m][0]}"></i>{LEG[m][1]}</span>' for m in modes)
     lis = "".join(f'<li><b>{i+1}</b>{e_(x[0])}<small>{e_(x[3])}</small></li>' for i, x in enumerate(st))
     data = e_(json.dumps(r, ensure_ascii=False), quote=True)
-    return (f'<!--ROUTE-->\n  <h2>🗺️ 하루 동선 지도</h2>\n  <p class="lead" style="margin:-6px 0 12px">{e_(r["note"])}</p>\n'
+    return (f'<!--ROUTE-->\n  <h2>🗺️ {e_(r.get("title", "하루 동선 지도"))}</h2>\n  <p class="lead" style="margin:-6px 0 12px">{e_(r["note"])}</p>\n'
             f'  <div class="rmap" id="rmap" data-route="{data}"></div>\n  <div class="rlegend">{legend}</div>\n  <ol class="rlist">{lis}</ol>\n'
             f'  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\n'
             f'  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>\n  <script src="../assets/route.js" defer></script>\n  <!--/ROUTE-->')
